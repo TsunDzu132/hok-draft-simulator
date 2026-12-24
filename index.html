@@ -891,62 +891,16 @@
         line-height: 1.35;
       }
       /* compact equipment grid: small icons, name only on tap/hover */
-      #eqGroupedWrap .hero-grid,
-      #eqResultGrid {
-        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-        gap: 8px;
-      }
-      #eqGroupedWrap .eq-grid-name,
-      #eqResultGrid .eq-grid-name {
-        display: none;
-      }
-      #eqGroupedWrap .eq-grid-price,
-      #eqResultGrid .eq-grid-price {
-        font-size: 9px;
-        top: 3px;
-        right: 3px;
-        padding: 0 4px;
-      }
-      #eqGroupedWrap .eq-grid-stat,
-      #eqResultGrid .eq-grid-stat {
-        font-size: 9px;
-        padding: 2px 2px 4px;
-      }
+      #eqGroupedWrap .hero-grid,#eqResultGrid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;}
+      #eqGroupedWrap .eq-grid-name,#eqResultGrid .eq-grid-name{display:none;}
+      #eqGroupedWrap .eq-grid-price,#eqResultGrid .eq-grid-price{font-size:9px;top:3px;right:3px;padding:0 4px;}
+      #eqGroupedWrap .eq-grid-stat,#eqResultGrid .eq-grid-stat{font-size:9px;padding:2px 2px 4px;}
       /* Mechanics: video cards with thumbnails */
-      .mech-videos {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-        gap: 12px;
-        margin-bottom: 16px;
-      }
-      .mech-video {
-        display: block;
-        text-decoration: none;
-        color: var(--text);
-        border: 1px solid var(--border);
-        background: var(--bg2);
-        border-radius: var(--rl);
-        overflow: hidden;
-        transition: all 0.15s;
-      }
-      .mech-video:hover {
-        border-color: var(--amber-b);
-        transform: translateY(-2px);
-      }
-      .mech-video img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16/9;
-        object-fit: cover;
-        background: var(--bg4);
-      }
-      .mech-video span {
-        display: block;
-        padding: 8px 10px;
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.35;
-      }
+      .mech-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px;}
+      .mech-video{display:block;text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--bg2);border-radius:var(--rl);overflow:hidden;transition:all .15s;}
+      .mech-video:hover{border-color:var(--amber-b);transform:translateY(-2px);}
+      .mech-video img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg4);}
+      .mech-video span{display:block;padding:8px 10px;font-size:12px;font-weight:600;line-height:1.35;}
       .eq-filterbar {
         display: flex;
         gap: 8px;
@@ -5019,18 +4973,9 @@
                 <button class="sm" onclick="resetEqFilters()">Reset</button>
               </div>
               <div id="eqGroupedWrap">
-                <div id="eqSecADVANCED">
-                  <div class="stitle" style="margin-top: 0">Advanced</div>
-                  <div class="hero-grid" id="eqAdvancedGrid"></div>
-                </div>
-                <div id="eqSecINTERMEDIATE">
-                  <div class="stitle">Intermediate</div>
-                  <div class="hero-grid" id="eqIntermediateGrid"></div>
-                </div>
-                <div id="eqSecBASIC">
-                  <div class="stitle">Basic</div>
-                  <div class="hero-grid" id="eqBasicGrid"></div>
-                </div>
+                <div id="eqSecADVANCED"><div class="stitle" style="margin-top: 0">Advanced</div><div class="hero-grid" id="eqAdvancedGrid"></div></div>
+                <div id="eqSecINTERMEDIATE"><div class="stitle">Intermediate</div><div class="hero-grid" id="eqIntermediateGrid"></div></div>
+                <div id="eqSecBASIC"><div class="stitle">Basic</div><div class="hero-grid" id="eqBasicGrid"></div></div>
               </div>
               <div id="eqResultWrap" style="display: none">
                 <div
@@ -5226,17 +5171,6 @@
           <!-- ============ MECHANICS (link guide YouTube per topik) ============ -->
           <div class="page" id="page-mechanics">
             <div class="mech-videos" id="mechVideos"></div>
-            <input
-              type="text"
-              id="mechanicsSearch"
-              placeholder="Search topic..."
-              oninput="renderMechanics()"
-              style="margin-bottom: 12px"
-            />
-            <div
-              id="mechanicsList"
-              style="display: flex; flex-direction: column; gap: 10px"
-            ></div>
           </div>
 
           <div class="page" id="page-settings">
@@ -10590,36 +10524,16 @@
         return `<div class="havatar-ph ${cls}">${initial}</div>`;
       }
 
-      const EQ_TIERS = [
-        ["ADVANCED", "Advanced"],
-        ["INTERMEDIATE", "Intermediate"],
-        ["BASIC", "Basic"],
-      ];
-      function eqTier(e) {
-        return e.status === "BASIC"
-          ? "BASIC"
-          : e.status === "INTERMEDIATE"
-            ? "INTERMEDIATE"
-            : "ADVANCED";
+      const EQ_TIERS=[['ADVANCED','Advanced'],['INTERMEDIATE','Intermediate'],['BASIC','Basic']];
+      function eqTier(e){ return e.status==='BASIC'?'BASIC':e.status==='INTERMEDIATE'?'INTERMEDIATE':'ADVANCED'; }
+      function eqTierLabel(e){ return (EQ_TIERS.find(t=>t[0]===eqTier(e))||[])[1]; }
+      function renderEqTierTabs(){
+        const el=document.getElementById('eqTierTabs'); if(!el) return;
+        const n=t=>equipment.filter(e=>eqTier(e)===t).length;
+        el.innerHTML=EQ_TIERS.map(t=>`<div class="eq-cat-btn ${eqTierFilter===t[0]?'active':''}" onclick="setEqTier('${t[0]}')">${t[1]} (${n(t[0])})</div>`).join('')
+          +`<div class="eq-cat-btn ${eqTierFilter==='ALL'?'active':''}" onclick="setEqTier('ALL')">All (${equipment.length})</div>`;
       }
-      function eqTierLabel(e) {
-        return (EQ_TIERS.find((t) => t[0] === eqTier(e)) || [])[1];
-      }
-      function renderEqTierTabs() {
-        const el = document.getElementById("eqTierTabs");
-        if (!el) return;
-        const n = (t) => equipment.filter((e) => eqTier(e) === t).length;
-        el.innerHTML =
-          EQ_TIERS.map(
-            (t) =>
-              `<div class="eq-cat-btn ${eqTierFilter === t[0] ? "active" : ""}" onclick="setEqTier('${t[0]}')">${t[1]} (${n(t[0])})</div>`,
-          ).join("") +
-          `<div class="eq-cat-btn ${eqTierFilter === "ALL" ? "active" : ""}" onclick="setEqTier('ALL')">All (${equipment.length})</div>`;
-      }
-      function setEqTier(t) {
-        eqTierFilter = t;
-        renderEquipmentGrid();
-      }
+      function setEqTier(t){ eqTierFilter=t; renderEquipmentGrid(); }
 
       function renderEqCategoryTabs() {
         const el = document.getElementById("eqCategoryTabs");
@@ -10702,8 +10616,7 @@
         );
         if (eqCategoryFilter !== "ALL")
           list = list.filter((e) => e.category === eqCategoryFilter);
-        if (eqTierFilter !== "ALL" && !q)
-          list = list.filter((e) => eqTier(e) === eqTierFilter); // typing a search looks through all tiers
+        if (eqTierFilter !== "ALL" && !q) list = list.filter((e) => eqTier(e) === eqTierFilter); // typing a search looks through all tiers
         eqStatFilters.forEach((k) => {
           list = list.filter((e) => eqHasStat(e, k));
         });
@@ -10745,10 +10658,7 @@
           const items = list.filter((e) => eqTier(e) === t),
             sec = document.getElementById("eqSec" + t);
           sec.style.display =
-            (eqTierFilter === "ALL" || eqTierFilter === t || q) &&
-            (!q || items.length)
-              ? "block"
-              : "none";
+            (eqTierFilter === "ALL" || eqTierFilter === t || q) && (!q || items.length) ? "block" : "none";
           document.getElementById("eq" + lbl + "Grid").innerHTML = items.length
             ? items.map((e) => eqGridCardHTML(e)).join("")
             : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No ${lbl.toLowerCase()} items yet.</div>`;
@@ -10766,7 +10676,7 @@
                 .filter(Boolean)
                 .join(" · ")}</div>`
             : "";
-        return `<div class="eq-grid-card" title="${String(eq.name).replace(/"/g, "&quot;")}" onclick="openEquipmentDetail(${eq.id})">
+        return `<div class="eq-grid-card" title="${String(eq.name).replace(/"/g,'&quot;')}" onclick="openEquipmentDetail(${eq.id})">
     <div class="eq-grid-photo">${eq.photo ? `<img src="${photoSrc(eq.photo)}"/>` : eq.name.charAt(0).toUpperCase()}</div>
     ${eq.price ? `<div class="eq-grid-price">${eq.price}g</div>` : ""}
     <div class="eq-grid-name">${eq.name}</div>
@@ -14032,7 +13942,7 @@
       // Ratings are saved as prep lines (src:'review') so they override the engine in the Draft Simulator.
       // ============================================================
       let rvQ2 = "",
-        rvSort = "engine",
+        rvSort = "rating-desc",
         rvRate = "any",
         rvBase = [];
       let rvPrefix = [],
