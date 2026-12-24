@@ -890,6 +890,63 @@
         color: var(--text2);
         line-height: 1.35;
       }
+      /* compact equipment grid: small icons, name only on tap/hover */
+      #eqGroupedWrap .hero-grid,
+      #eqResultGrid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 8px;
+      }
+      #eqGroupedWrap .eq-grid-name,
+      #eqResultGrid .eq-grid-name {
+        display: none;
+      }
+      #eqGroupedWrap .eq-grid-price,
+      #eqResultGrid .eq-grid-price {
+        font-size: 9px;
+        top: 3px;
+        right: 3px;
+        padding: 0 4px;
+      }
+      #eqGroupedWrap .eq-grid-stat,
+      #eqResultGrid .eq-grid-stat {
+        font-size: 9px;
+        padding: 2px 2px 4px;
+      }
+      /* Mechanics: video cards with thumbnails */
+      .mech-videos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .mech-video {
+        display: block;
+        text-decoration: none;
+        color: var(--text);
+        border: 1px solid var(--border);
+        background: var(--bg2);
+        border-radius: var(--rl);
+        overflow: hidden;
+        transition: all 0.15s;
+      }
+      .mech-video:hover {
+        border-color: var(--amber-b);
+        transform: translateY(-2px);
+      }
+      .mech-video img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        background: var(--bg4);
+      }
+      .mech-video span {
+        display: block;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
       .eq-filterbar {
         display: flex;
         gap: 8px;
@@ -4945,6 +5002,7 @@
                   + Add Item
                 </button>
               </div>
+              <div class="eq-category-tabs" id="eqTierTabs"></div>
               <div class="eq-category-tabs" id="eqCategoryTabs"></div>
               <div class="eq-filterbar">
                 <select
@@ -4961,10 +5019,18 @@
                 <button class="sm" onclick="resetEqFilters()">Reset</button>
               </div>
               <div id="eqGroupedWrap">
-                <div class="stitle" style="margin-top: 0">Basic Item</div>
-                <div class="hero-grid" id="eqBasicGrid"></div>
-                <div class="stitle">Advanced Item</div>
-                <div class="hero-grid" id="eqAdvancedGrid"></div>
+                <div id="eqSecADVANCED">
+                  <div class="stitle" style="margin-top: 0">Advanced</div>
+                  <div class="hero-grid" id="eqAdvancedGrid"></div>
+                </div>
+                <div id="eqSecINTERMEDIATE">
+                  <div class="stitle">Intermediate</div>
+                  <div class="hero-grid" id="eqIntermediateGrid"></div>
+                </div>
+                <div id="eqSecBASIC">
+                  <div class="stitle">Basic</div>
+                  <div class="hero-grid" id="eqBasicGrid"></div>
+                </div>
               </div>
               <div id="eqResultWrap" style="display: none">
                 <div
@@ -5159,6 +5225,7 @@
 
           <!-- ============ MECHANICS (link guide YouTube per topik) ============ -->
           <div class="page" id="page-mechanics">
+            <div class="mech-videos" id="mechVideos"></div>
             <input
               type="text"
               id="mechanicsSearch"
@@ -5575,6 +5642,7 @@
               </div>
               <select id="eqStatus" onchange="toggleEqRecipeFields()">
                 <option value="BASIC">Basic</option>
+                <option value="INTERMEDIATE">Intermediate</option>
                 <option value="ADVANCED">Advanced</option>
               </select>
             </div>
@@ -8068,6 +8136,7 @@
         );
       }
       let eqCategoryFilter = "ALL";
+      let eqTierFilter = "ADVANCED"; // 'ADVANCED'|'INTERMEDIATE'|'BASIC'|'ALL'
       // ============================================================
       // LINK PERMANEN (YouTube dll). Ditulis di kode, BUKAN di data, jadi tidak ikut
       // Export/Import dan tidak bisa dihapus lewat tombol Delete di situs.
@@ -8093,6 +8162,22 @@
           matchup: [], // tab Match Up
         },
       };
+      // Video cards on the Mechanics page. To add one: copy a line and change title + id
+      // (id = the part after youtu.be/ in the link).
+      const MECH_VIDEOS = [
+        { title: "Items in HOK", id: "GKP1esVKeBo" },
+        { title: "How to Play Roam", id: "Sepf4ZnH514" },
+        { title: "Game Phases in HOK", id: "W0v2JECHwgI" },
+        { title: "Gold Mechanics", id: "9pv3WZ7Bwyc" },
+      ];
+      function renderMechVideos() {
+        const el = document.getElementById("mechVideos");
+        if (!el) return;
+        el.innerHTML = MECH_VIDEOS.map(
+          (v) =>
+            `<a class="mech-video" href="https://youtu.be/${v.id}" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}" loading="lazy"/><span>${v.title}</span></a>`,
+        ).join("");
+      }
       function permLinksHTML(list) {
         if (!Array.isArray(list)) return "";
         const items = list.filter(
@@ -8121,168 +8206,168 @@
           label: "Physical Attack",
           short: "P.Atk",
           unit: "",
-          desc: "Menentukan damage basic attack dan skill yang berbasis Physical. Banyak skill punya rasio, misalnya +X% Physical Attack.",
-          calc: "Damage akhir = damage mentah x (1 - Physical Defense musuh / (Physical Defense musuh + 602)), setelah Physical Pierce mengurangi defense musuh.",
+          desc: "Determines the damage of basic attacks and Physical-based skills. Many skills have a ratio, for example +X% Physical Attack.",
+          calc: "Final damage = raw damage x (1 - enemy Physical Defense / (enemy Physical Defense + 602)), after Physical Pierce reduces the enemy's defense.",
         },
         {
           key: "mPow",
           label: "Magic Attack",
           short: "M.Atk",
           unit: "",
-          desc: "Menentukan damage skill Magic. Sebagian skill heal atau shield juga berskala dari stat ini.",
-          calc: "Damage akhir = damage mentah x (1 - Magic Defense musuh / (Magic Defense musuh + 602)), setelah Magic Pierce mengurangi defense musuh.",
+          desc: "Determines the damage of Magic skills. Some heal or shield skills also scale from this stat.",
+          calc: "Final damage = raw damage x (1 - enemy Magic Defense / (enemy Magic Defense + 602)), after Magic Pierce reduces the enemy's defense.",
         },
         {
           key: "hp",
           label: "Max HP",
           short: "HP",
           unit: "",
-          desc: "Darah maksimal hero. Hero mati kalau HP habis.",
-          calc: "Total damage yang bisa ditahan terhadap damage fisik = Max HP x (1 + Physical Defense / 602). Terhadap magic = Max HP x (1 + Magic Defense / 602).",
+          desc: "The hero's maximum health. The hero dies when HP runs out.",
+          calc: "Total damage the hero can absorb against physical damage = Max HP x (1 + Physical Defense / 602). Against magic = Max HP x (1 + Magic Defense / 602).",
         },
         {
           key: "mana",
           label: "Max Mana",
           short: "Mana",
           unit: "",
-          desc: "Cadangan mana untuk skill yang memakai mana. Kalau habis, skill berbiaya mana tidak bisa dipakai.",
-          calc: "Mana berkurang sesuai biaya tiap skill dan pulih mengikuti Mana Regen.",
+          desc: "The mana pool for skills that cost mana. When it runs out, mana-cost skills cannot be used.",
+          calc: "Mana decreases by each skill's cost and recovers according to Mana Regen.",
         },
         {
           key: "pDef",
           label: "Physical Defense",
           short: "P.Def",
           unit: "",
-          desc: "Mengurangi damage fisik yang diterima.",
-          calc: "Pengurangan damage = Def / (Def + 602). Contoh: 300 = sekitar 33%, 602 = 50%, 1200 = sekitar 67%. Makin tinggi, tambahan efeknya makin kecil.",
+          desc: "Reduces the physical damage taken.",
+          calc: "Damage reduction = Def / (Def + 602). Example: 300 = about 33%, 602 = 50%, 1200 = about 67%. The higher it is, the smaller the extra benefit.",
         },
         {
           key: "mDef",
           label: "Magic Defense",
           short: "M.Def",
           unit: "",
-          desc: "Mengurangi damage magic yang diterima.",
-          calc: "Pengurangan damage = Def / (Def + 602), sama seperti Physical Defense tapi untuk damage magic.",
+          desc: "Reduces the magic damage taken.",
+          calc: "Damage reduction = Def / (Def + 602), the same as Physical Defense but for magic damage.",
         },
         {
           key: "atkSpd",
           label: "Attack Speed",
           short: "AtkSpd",
           unit: "%",
-          desc: "Bonus kecepatan basic attack di atas kecepatan serang dasar hero.",
-          calc: "Serangan per detik kira-kira = kecepatan dasar hero x (1 + total Attack Speed). Batas bonus maksimal 200%.",
+          desc: "Bonus basic attack speed on top of the hero's base attack speed.",
+          calc: "Attacks per second is roughly the hero's base speed x (1 + total Attack Speed). The bonus is capped at 200%.",
         },
         {
           key: "crit",
           label: "Critical Rate",
           short: "Crit",
           unit: "%",
-          desc: "Peluang basic attack menjadi critical hit.",
-          calc: "Batas maksimal 100%. Rata-rata damage basic attack = damage normal x (1 + Crit Rate x (Crit Damage - 1)). Dengan Crit Damage dasar 200%, jadi sekitar damage normal x (1 + Crit Rate).",
+          desc: "Chance for a basic attack to be a critical hit.",
+          calc: "Capped at 100%. Average basic attack damage = normal damage x (1 + Crit Rate x (Crit Damage - 1)). With the base Crit Damage of 200%, that is about normal damage x (1 + Crit Rate).",
         },
         {
           key: "critDmg",
           label: "Critical Damage",
           short: "CritDmg",
           unit: "%",
-          desc: "Pengali damage saat critical hit. Nilai dasar hero adalah 200%.",
-          calc: "Damage crit = damage normal x Crit Damage. Contoh: 200% berarti 2x damage. Batas maksimal sekitar 250% (cek di game, bisa berubah tiap patch).",
+          desc: "Damage multiplier on a critical hit. The hero's base value is 200%.",
+          calc: "Crit damage = normal damage x Crit Damage. Example: 200% means 2x damage. Capped at around 250% (check in game, it can change each patch).",
         },
         {
           key: "cdr",
           label: "Cooldown Reduction",
           short: "CDR",
           unit: "%",
-          desc: "Mempercepat cooldown skill.",
-          calc: "Cooldown akhir = cooldown dasar x (1 - CDR). Contoh: skill 20 detik dengan CDR 30% menjadi 14 detik. Batas maksimal 40%.",
+          desc: "Speeds up skill cooldowns.",
+          calc: "Final cooldown = base cooldown x (1 - CDR). Example: a 20-second skill with 30% CDR becomes 14 seconds. Capped at 40%.",
         },
         {
           key: "moveSpd",
           label: "Movement Speed",
           short: "MoveSpd",
           unit: "",
-          desc: "Kecepatan gerak hero. Bonus flat (misalnya sepatu +60) ditambahkan ke kecepatan dasar hero.",
-          calc: "Kecepatan akhir = kecepatan dasar + bonus flat, lalu dikalikan bonus persen. Ada batas maksimal sekitar 800.",
+          desc: "The hero's movement speed. Flat bonuses (for example boots +60) are added to the hero's base speed.",
+          calc: "Final speed = base speed + flat bonus, then multiplied by the percentage bonus. There is a cap of around 800.",
         },
         {
           key: "moveSpdPct",
           label: "Movement Speed (%)",
           short: "MoveSpd%",
           unit: "%",
-          desc: "Bonus kecepatan gerak dalam persen, banyak ada di item jungle dan item serangan.",
-          calc: "Kecepatan akhir kira-kira = (kecepatan dasar + flat) x (1 + total %). Urutan perhitungannya bisa berbeda, cek di game.",
+          desc: "Bonus movement speed in percent, common on jungle items and attack items.",
+          calc: "Final speed is roughly (base speed + flat) x (1 + total %). The order of calculation can differ, so check in game.",
         },
         {
           key: "pLife",
           label: "Physical Lifesteal",
           short: "P.Lifesteal",
           unit: "%",
-          desc: "Memulihkan HP dari damage fisik yang kena ke musuh.",
-          calc: "HP pulih = damage fisik yang diberikan x Physical Lifesteal. Contoh: lifesteal 20% dan damage 500 = pulih 100 HP.",
+          desc: "Restores HP from physical damage dealt to enemies.",
+          calc: "HP restored = physical damage dealt x Physical Lifesteal. Example: 20% lifesteal and 500 damage = 100 HP restored.",
         },
         {
           key: "mLife",
           label: "Magic Lifesteal",
           short: "M.Lifesteal",
           unit: "%",
-          desc: "Memulihkan HP dari damage magic yang kena ke musuh.",
-          calc: "HP pulih = damage magic yang diberikan x Magic Lifesteal.",
+          desc: "Restores HP from magic damage dealt to enemies.",
+          calc: "HP restored = magic damage dealt x Magic Lifesteal.",
         },
         {
           key: "pPen",
           label: "Physical Penetration",
           short: "P.Pen",
           unit: "",
-          desc: "Mengurangi Physical Defense musuh sebelum damage dihitung (di game disebut Physical Pierce), dalam angka flat.",
-          calc: "Defense efektif = (Defense musuh - Pierce flat) x (1 - Pierce %). Flat dihitung dulu, baru persen. Defense efektif tidak turun di bawah 0.",
+          desc: "Reduces the enemy's Physical Defense before damage is calculated (called Physical Pierce in game), as a flat number.",
+          calc: "Effective defense = (enemy Defense - flat Pierce) x (1 - Pierce %). Flat is applied first, then percent. Effective defense does not go below 0.",
         },
         {
           key: "pPenPct",
           label: "Physical Penetration (%)",
           short: "P.Pen%",
           unit: "%",
-          desc: "Mengurangi Physical Defense musuh dalam persen.",
-          calc: "Defense efektif = Defense musuh x (1 - Pierce %). Contoh: musuh 300 Def dan Pierce 30% menjadi 210 Def, jadi pengurangan damage turun dari sekitar 33% ke sekitar 26%.",
+          desc: "Reduces the enemy's Physical Defense by a percentage.",
+          calc: "Effective defense = enemy Defense x (1 - Pierce %). Example: an enemy with 300 Def and 30% Pierce goes down to 210 Def, so damage reduction drops from about 33% to about 26%.",
         },
         {
           key: "mPen",
           label: "Magic Penetration",
           short: "M.Pen",
           unit: "",
-          desc: "Mengurangi Magic Defense musuh sebelum damage dihitung (di game disebut Magic Pierce), dalam angka flat.",
-          calc: "Defense efektif = (Magic Defense musuh - Pierce flat) x (1 - Pierce %). Flat dulu, baru persen.",
+          desc: "Reduces the enemy's Magic Defense before damage is calculated (called Magic Pierce in game), as a flat number.",
+          calc: "Effective defense = (enemy Magic Defense - flat Pierce) x (1 - Pierce %). Flat first, then percent.",
         },
         {
           key: "mPenPct",
           label: "Magic Penetration (%)",
           short: "M.Pen%",
           unit: "%",
-          desc: "Mengurangi Magic Defense musuh dalam persen.",
-          calc: "Defense efektif = Magic Defense musuh x (1 - Pierce %).",
+          desc: "Reduces the enemy's Magic Defense by a percentage.",
+          calc: "Effective defense = enemy Magic Defense x (1 - Pierce %).",
         },
         {
           key: "hpRegen",
           label: "HP Regen (per 5s)",
           short: "HP Regen",
           unit: "",
-          desc: "Pemulihan HP alami hero. Di game nilainya ditampilkan per 5 detik.",
-          calc: "HP pulih per detik = nilai / 5. Contoh: 46 per 5 detik = sekitar 9,2 HP per detik.",
+          desc: "The hero's natural HP recovery. In game the value is shown per 5 seconds.",
+          calc: "HP restored per second = value / 5. Example: 46 per 5 seconds = about 9.2 HP per second.",
         },
         {
           key: "manaRegen",
           label: "Mana Regen (per 5s)",
           short: "Mana Regen",
           unit: "",
-          desc: "Pemulihan mana alami hero. Di game nilainya ditampilkan per 5 detik.",
-          calc: "Mana pulih per detik = nilai / 5.",
+          desc: "The hero's natural mana recovery. In game the value is shown per 5 seconds.",
+          calc: "Mana restored per second = value / 5.",
         },
         {
           key: "resist",
           label: "Resistance",
           short: "Resist",
           unit: "%",
-          desc: "Mengurangi durasi crowd control (stun, slow, dan sejenisnya) yang kena ke hero.",
-          calc: "Durasi CC akhir = durasi dasar x (1 - Resistance). Contoh: Resistance 30% membuat stun 2 detik menjadi 1,4 detik. Cek batas maksimalnya di game.",
+          desc: "Reduces the duration of crowd control (stun, slow, and the like) applied to the hero.",
+          calc: "Final CC duration = base duration x (1 - Resistance). Example: 30% Resistance turns a 2-second stun into 1.4 seconds. Check the cap in game.",
         },
       ];
 
@@ -10277,7 +10362,7 @@
         list.sort((a, b) => a.name.localeCompare(b.name));
         if (!list.length) {
           grid.innerHTML =
-            '<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">Tidak ada item yang cocok.</div>';
+            '<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No matching items.</div>';
           return;
         }
         const card = (
@@ -10505,6 +10590,37 @@
         return `<div class="havatar-ph ${cls}">${initial}</div>`;
       }
 
+      const EQ_TIERS = [
+        ["ADVANCED", "Advanced"],
+        ["INTERMEDIATE", "Intermediate"],
+        ["BASIC", "Basic"],
+      ];
+      function eqTier(e) {
+        return e.status === "BASIC"
+          ? "BASIC"
+          : e.status === "INTERMEDIATE"
+            ? "INTERMEDIATE"
+            : "ADVANCED";
+      }
+      function eqTierLabel(e) {
+        return (EQ_TIERS.find((t) => t[0] === eqTier(e)) || [])[1];
+      }
+      function renderEqTierTabs() {
+        const el = document.getElementById("eqTierTabs");
+        if (!el) return;
+        const n = (t) => equipment.filter((e) => eqTier(e) === t).length;
+        el.innerHTML =
+          EQ_TIERS.map(
+            (t) =>
+              `<div class="eq-cat-btn ${eqTierFilter === t[0] ? "active" : ""}" onclick="setEqTier('${t[0]}')">${t[1]} (${n(t[0])})</div>`,
+          ).join("") +
+          `<div class="eq-cat-btn ${eqTierFilter === "ALL" ? "active" : ""}" onclick="setEqTier('ALL')">All (${equipment.length})</div>`;
+      }
+      function setEqTier(t) {
+        eqTierFilter = t;
+        renderEquipmentGrid();
+      }
+
       function renderEqCategoryTabs() {
         const el = document.getElementById("eqCategoryTabs");
         if (!el) return;
@@ -10525,14 +10641,14 @@
         const sortSel = document.getElementById("eqSort");
         if (!pick || !sortSel) return;
         pick.innerHTML =
-          '<option value="">+ Punya stat…</option>' +
+          '<option value="">+ Has stat…</option>' +
           EQ_STATS.filter((s) => !eqStatFilters.includes(s.key))
             .map((s) => `<option value="${s.key}">${s.label}</option>`)
             .join("");
         sortSel.innerHTML =
-          '<option value="name">Urutkan: Nama (A–Z)</option><option value="price">Urutkan: Harga</option>' +
+          '<option value="name">Sort: Name (A–Z)</option><option value="price">Sort: Price</option>' +
           EQ_STATS.map(
-            (s) => `<option value="${s.key}">Urutkan: ${s.label}</option>`,
+            (s) => `<option value="${s.key}">Sort: ${s.label}</option>`,
           ).join("");
         sortSel.value = eqSortKey;
         document.getElementById("eqStatFilterChips").innerHTML = eqStatFilters
@@ -10568,6 +10684,7 @@
         eqSortKey = "name";
         eqSortDesc = true;
         eqCategoryFilter = "ALL";
+        eqTierFilter = "ADVANCED";
         const q = document.getElementById("eqSearch");
         if (q) q.value = "";
         renderEqCategoryTabs();
@@ -10576,6 +10693,7 @@
 
       function renderEquipmentGrid() {
         renderEqFilterBar();
+        renderEqTierTabs();
         const q = (
           document.getElementById("eqSearch") || { value: "" }
         ).value.toLowerCase();
@@ -10584,6 +10702,8 @@
         );
         if (eqCategoryFilter !== "ALL")
           list = list.filter((e) => e.category === eqCategoryFilter);
+        if (eqTierFilter !== "ALL" && !q)
+          list = list.filter((e) => eqTier(e) === eqTierFilter); // typing a search looks through all tiers
         eqStatFilters.forEach((k) => {
           list = list.filter((e) => eqHasStat(e, k));
         });
@@ -10613,26 +10733,26 @@
             ...new Set([...(statSort ? [eqSortKey] : []), ...eqStatFilters]),
           ];
           document.getElementById("eqResultTitle").textContent =
-            "Hasil · " + list.length + " item";
+            "Results · " + list.length + " items";
           document.getElementById("eqResultGrid").innerHTML = list.length
             ? list.map((e) => eqGridCardHTML(e, badgeKeys)).join("")
-            : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">Tidak ada item yang cocok.</div>`;
+            : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No matching items.</div>`;
           return;
         }
 
         list.sort((a, b) => a.name.localeCompare(b.name));
-        const basicList = list.filter((e) => e.status === "BASIC");
-        const advList = list.filter((e) => e.status === "ADVANCED");
-
-        const basicGrid = document.getElementById("eqBasicGrid");
-        const advGrid = document.getElementById("eqAdvancedGrid");
-
-        basicGrid.innerHTML = basicList.length
-          ? basicList.map((e) => eqGridCardHTML(e)).join("")
-          : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No basic items yet.</div>`;
-        advGrid.innerHTML = advList.length
-          ? advList.map((e) => eqGridCardHTML(e)).join("")
-          : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No advanced items yet.</div>`;
+        EQ_TIERS.forEach(([t, lbl]) => {
+          const items = list.filter((e) => eqTier(e) === t),
+            sec = document.getElementById("eqSec" + t);
+          sec.style.display =
+            (eqTierFilter === "ALL" || eqTierFilter === t || q) &&
+            (!q || items.length)
+              ? "block"
+              : "none";
+          document.getElementById("eq" + lbl + "Grid").innerHTML = items.length
+            ? items.map((e) => eqGridCardHTML(e)).join("")
+            : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No ${lbl.toLowerCase()} items yet.</div>`;
+        });
       }
 
       function eqGridCardHTML(eq, statKeys) {
@@ -10646,7 +10766,7 @@
                 .filter(Boolean)
                 .join(" · ")}</div>`
             : "";
-        return `<div class="eq-grid-card" onclick="openEquipmentDetail(${eq.id})">
+        return `<div class="eq-grid-card" title="${String(eq.name).replace(/"/g, "&quot;")}" onclick="openEquipmentDetail(${eq.id})">
     <div class="eq-grid-photo">${eq.photo ? `<img src="${photoSrc(eq.photo)}"/>` : eq.name.charAt(0).toUpperCase()}</div>
     ${eq.price ? `<div class="eq-grid-price">${eq.price}g</div>` : ""}
     <div class="eq-grid-name">${eq.name}</div>
@@ -10667,9 +10787,9 @@
                 return `<div class="eq-stat-row"><span class="eq-stat-name">${s.label}</span><input type="number" step="any" value="${eqFormStats[k]}" oninput="setEqStatVal('${k}',this.value)" style="width:90px;"/><span class="eq-stat-unit">${s.unit}</span><button class="sm danger" onclick="removeEqStat('${k}')">✕</button></div>`;
               })
               .join("")
-          : `<div style="font-size:11px;color:var(--text3);margin-bottom:6px;">Belum ada stat.</div>`;
+          : `<div style="font-size:11px;color:var(--text3);margin-bottom:6px;">No stats yet.</div>`;
         pick.innerHTML =
-          '<option value="">+ Tambah stat…</option>' +
+          '<option value="">+ Add stat…</option>' +
           EQ_STATS.filter((s) => !(s.key in eqFormStats))
             .map((s) => `<option value="${s.key}">${s.label}</option>`)
             .join("");
@@ -10801,7 +10921,7 @@
         );
         if (!list.length) {
           document.getElementById("recipePickerList").innerHTML =
-            `<div style="padding:20px;text-align:center;color:var(--text3);font-size:13px;grid-column:1/-1;">Tidak ada item ditemukan.</div>`;
+            `<div style="padding:20px;text-align:center;color:var(--text3);font-size:13px;grid-column:1/-1;">No items found.</div>`;
           return;
         }
         document.getElementById("recipePickerList").innerHTML = list
@@ -10811,7 +10931,7 @@
       ${eqAvatarHTML(eq)}
       <div class="hcard-info">
         <div class="hcard-name">${eq.name}</div>
-        <div class="hcard-meta">${eqCategoryLabel(eq.category)} · ${eq.status === "BASIC" ? "Basic" : "Advanced"}</div>
+        <div class="hcard-meta">${eqCategoryLabel(eq.category)} · ${eqTierLabel(eq)}</div>
       </div>
     </div>`,
           )
@@ -10914,7 +11034,7 @@
         <div style="font-size:20px;font-weight:700;">${eq.name}</div>
         <div style="margin-top:4px;display:flex;gap:6px;align-items:center;">
           <span class="lane-pill">${eqCategoryLabel(eq.category)}</span>
-          <span class="lane-pill">${eq.status === "BASIC" ? "Basic" : "Advanced"}</span>
+          <span class="lane-pill">${eqTierLabel(eq)}</span>
           ${eq.price ? `<span class="lane-pill" style="color:#fcd34d;">${eq.price}g</span>` : ""}
         </div>
       </div>
@@ -10933,7 +11053,7 @@
 
       function openEqStatGuide() {
         document.getElementById("eqStatGuideBody").innerHTML =
-          `<div style="font-size:11px;color:var(--text3);padding:10px 0;line-height:1.5;">Arti tiap stat dan cara menghitungnya. Angka dan batas maksimal bisa berubah antar patch, jadi cek in-game kalau ada yang beda.</div>` +
+          `<div style="font-size:11px;color:var(--text3);padding:10px 0;line-height:1.5;">What each stat means and how it is calculated. Numbers and caps can change between patches, so check in game if something looks different.</div>` +
           EQ_STATS.map(
             (st) =>
               `<div class="stat-guide-item"><div><span class="stat-guide-name">${homeEsc(st.label)}</span><span class="stat-guide-short">${homeEsc(st.short)}</span></div><div class="stat-guide-desc">${homeEsc(st.desc || "")}</div><div class="stat-guide-calc">Cara hitung: ${homeEsc(st.calc || "-")}</div></div>`,
@@ -16087,6 +16207,7 @@
       initSidebarForScreenSize();
       renderHome();
       renderPermanentLinks("home");
+      renderMechVideos();
       loadRemoteData(false);
     </script>
   </body>
