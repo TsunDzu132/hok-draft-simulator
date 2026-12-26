@@ -11156,6 +11156,7 @@
           better: document.getElementById("hb-better").value,
           slots: slotsCopy,
         };
+        if (!ADMIN) Object.assign(obj, { mine: true, id: Date.now() });
         history.push(obj);
         histSlotValues = {};
         SLOT_DEFS.forEach((s) => updateHistSlotUI(s.key));
@@ -15547,7 +15548,7 @@
       // EXPORT / IMPORT
       // ============================================================
       function exportData() {
-        const data = {
+        const data = !ADMIN ? coachFile() : {
           version: 5,
           heroes,
           nextHeroId,
@@ -15576,7 +15577,7 @@
         const a = document.createElement("a");
         a.href = url;
         a.download =
-          "hok-draft-data-" + new Date().toISOString().slice(0, 10) + ".json";
+          (ADMIN ? "hok-draft-data-" : "hok-coach-") + new Date().toISOString().slice(0, 10) + ".json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -15701,6 +15702,14 @@
         reader.onload = function (ev) {
           try {
             const data = JSON.parse(ev.target.result);
+            if (!ADMIN) {
+              coachImport(data);
+              resetDraft();
+              go("home");
+              alert("Your data was imported. Heroes, pro matches, and equipment were not changed.");
+              e.target.value = "";
+              return;
+            }
             if (
               !confirm(
                 "Import will replace all current Hero Pool, Draft History, GBP, Lane Logo, and Equipment data. Continue?",
@@ -15729,6 +15738,125 @@
         reader.readAsText(file);
       }
 
+      // ===== COACH LAYER: base data comes from online, only the coach's changes are stored =====
+      const ADMIN = new URLSearchParams(location.search).has("admin");
+      const COACH_LS = "hokCoach.v1";
+      const CF = ["tier", "buildPresets", "matchupGood", "matchupWeak", "matchupStrong"];
+      let CO = { heroes: {}, prep: {}, del: {}, history: [], init: false };
+      try {
+        Object.assign(CO, JSON.parse(localStorage.getItem(COACH_LS)) || {});
+      } catch (e) {}
+      let baseHero = null, basePrep = null, baseHist = null;
+      const J = JSON.stringify;
+      const lineKey = (L) => L.rk || "id:" + L.id;
+      const lineSig = (L) => J([L.rating, L.eval]);
+      const histSig = (m) => J([m.label, m.slots]);
+      function coachSave() {
+        try { localStorage.setItem(COACH_LS, J(CO)); } catch (e) {}
+      }
+      // compare what is on screen with the base: differences belong to the coach
+      function coachCapture() {
+        if (ADMIN) return;
+        if (baseHero) {
+          heroes.forEach((h) => {
+            const b = baseHero[h.id];
+            if (!b) return;
+            CF.forEach((f) => {
+              const o = CO.heroes[h.id] || {};
+              if (J(h[f]) !== b[f]) (CO.heroes[h.id] = o)[f] = h[f];
+              else delete o[f];
+            });
+          });
+          CO.history = history.filter((m) => m.mine);
+        }
+        if (basePrep) {
+          const seen = new Set();
+          prepLines.forEach((L) => {
+            const k = lineKey(L);
+            seen.add(k);
+            delete CO.del[k];
+            // once a line is the coach's, it stays the coach's
+            if (basePrep.get(k) !== lineSig(L) || CO.prep[k]) CO.prep[k] = L;
+          });
+          basePrep.forEach((v, k) => {
+            if (!seen.has(k)) { CO.del[k] = 1; delete CO.prep[k]; }
+          });
+        }
+        coachSave();
+      }
+      // put the coach's changes on top of a freshly loaded base
+      function coachOverlay(data) {
+        baseHero = {};
+        heroes.forEach((h) => {
+          const b = (baseHero[h.id] = {});
+          CF.forEach((f) => (b[f] = J(h[f])));
+          Object.assign(h, JSON.parse(J(CO.heroes[h.id] || {})));
+        });
+        baseHist = new Set(history.map(histSig));
+        history = history.concat(CO.history);
+        if (data && Array.isArray(data.prepLines)) {
+          basePrep = new Map(data.prepLines.map((L) => [lineKey(L), lineSig(L)]));
+          if (!CO.init) {
+            // first run: whatever this browser already had that differs is the coach's
+            prepLines.forEach((L) => {
+              if (basePrep.get(lineKey(L)) !== lineSig(L)) CO.prep[lineKey(L)] = L;
+            });
+            CO.init = true;
+          }
+          prepLines = data.prepLines
+            .filter((L) => !CO.prep[lineKey(L)] && !CO.del[lineKey(L)])
+            .concat(Object.values(CO.prep));
+          savePrepLocal();
+        }
+        coachSave();
+      }
+      // reads only coach-editable parts; heroes, pro history and equipment are never touched
+      function coachImport(data) {
+        if (!basePrep) throw new Error("Online data not loaded yet");
+        coachCapture();
+        const isCoach = data.type === "hok-coach";
+        const hs = isCoach
+          ? data.heroes || {}
+          : Object.fromEntries((data.heroes || []).map((h) => [h.id, h]));
+        heroes.forEach((h) => {
+          CF.forEach((f) => {
+            const v = hs[h.id] && hs[h.id][f];
+            if (v !== undefined && (isCoach || J(v) !== baseHero[h.id][f])) h[f] = v;
+          });
+        });
+        (data.prepLines || []).forEach((L) => {
+          const k = lineKey(L);
+          if (!isCoach && basePrep.get(k) === lineSig(L)) return;
+          CO.prep[k] = L;
+          delete CO.del[k];
+        });
+        Object.keys(data.del || {}).forEach((k) => {
+          if (!CO.prep[k]) CO.del[k] = 1;
+        });
+        prepLines = prepLines
+          .filter((L) => !CO.prep[lineKey(L)] && !CO.del[lineKey(L)])
+          .concat(Object.values(CO.prep));
+        const have = new Set(history.map(histSig));
+        (data.history || []).forEach((m) => {
+          if (!have.has(histSig(m)) && !baseHist.has(histSig(m)))
+            history.push(Object.assign({}, m, { mine: true, id: Date.now() + Math.random() }));
+        });
+        if (data.gbpGames) { gbpApply(data); saveGBPLocal(); }
+        if (data.engWeights) { applyEngWeights(data.engWeights); saveEngWeights(); }
+        savePrepLocal();
+        coachCapture();
+      }
+      function coachFile() {
+        coachCapture();
+        return Object.assign(
+          { type: "hok-coach", version: 6, heroes: CO.heroes, prepLines: Object.values(CO.prep),
+            del: CO.del, history: CO.history, engWeights: ENG_W },
+          gbpSnapshot(),
+        );
+      }
+      setInterval(coachCapture, 3000);
+      window.addEventListener("pagehide", coachCapture);
+
       // ============================================================
       // LIVE DATA SOURCE (online data, manually updated by the admin via GitHub)
       // ============================================================
@@ -15752,7 +15880,10 @@
           });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
+          if (ADMIN && isBackgroundRefresh) return; // never wipe admin edits
+          coachCapture();
           applyImportedData(data, { keepGbp: true });
+          if (!ADMIN) coachOverlay(data);
           renderLaneFilterRow();
           renderHeroGrid();
           renderHistoryForm();
@@ -15772,6 +15903,7 @@
             true,
           );
           if (!isBackgroundRefresh) {
+            if (!ADMIN && !baseHero) coachOverlay(null);
             // fallback: still render using the local hardcoded data in this file
             renderLaneFilterRow();
             renderHeroGrid();
