@@ -13402,11 +13402,53 @@
       let prepVer = 0,
         prepIdxC = null,
         prepReviewOnly = false; // the bar judges moves by Opening Review ratings only, not by saved full lines
+      // IndexedDB storage (far larger than localStorage)
+      let dbP = null, warned = false;
+      function idb(mode, run) {
+        dbP = dbP || new Promise((ok, no) => {
+          const r = indexedDB.open("hokDraft", 1);
+          r.onupgradeneeded = () => r.result.createObjectStore("kv");
+          r.onsuccess = () => ok(r.result);
+          r.onerror = () => no(r.error);
+        });
+        return dbP.then((db) => new Promise((ok, no) => {
+          const t = db.transaction("kv", mode), q = run(t.objectStore("kv"));
+          t.oncomplete = () => ok(q.result);
+          t.onerror = t.onabort = () => no(t.error);
+        }));
+      }
+      // IndexedDB first, then whatever the old version left in localStorage
+      async function storeGet(k) {
+        let v;
+        try { v = await idb("readonly", (o) => o.get(k)); } catch (e) {}
+        if (v !== undefined) return v;
+        try {
+          const old = JSON.parse(localStorage.getItem(k));
+          if (old) storeSet(k, old);
+          return old;
+        } catch (e) {}
+      }
+      function storeSet(k, v) {
+        return idb("readwrite", (o) => o.put(v, k))
+          .then(() => localStorage.removeItem(k))
+          .catch(() => {
+            try { localStorage.setItem(k, JSON.stringify(v)); }
+            catch (e) {
+              if (!warned) alert("Could not save in this browser. Export your data now.");
+              warned = true;
+            }
+          });
+      }
+      // only filled slots are stored; the app works with all slots
+      const slimLine = (L) => !L.draft ? L : Object.assign({}, L, {
+        draft: Object.fromEntries(Object.entries(L.draft).filter((x) => x[1])),
+      });
+      const fatLine = (L) => !L.draft ? L : Object.assign({}, L, {
+        draft: Object.assign(Object.fromEntries(SLOT_DEFS.map((d) => [d.key, null])), L.draft),
+      });
       function savePrepLocal() {
         prepVer++;
-        try {
-          localStorage.setItem(PREP_LS, JSON.stringify(prepLines));
-        } catch (e) {}
+        storeSet(PREP_LS, prepLines.map(slimLine));
       }
       // One pass over all your ratings, rebuilt only when they change
       function prepIdx() {
@@ -13484,16 +13526,7 @@
         for (let j = i + 1; j < pk.length; j++) if (draft[pk[j]]) return null;
         return pf;
       }
-      function loadPrepLocal() {
-        try {
-          const raw = localStorage.getItem(PREP_LS);
-          if (raw) {
-            const a = JSON.parse(raw);
-            if (Array.isArray(a)) prepLines = a;
-          }
-        } catch (e) {}
-      }
-      loadPrepLocal();
+      
       // Rating (acting-team view) you gave to the exact pair A+B for slots s1,s2 at the current position, or null
       // Position not rated exactly: use YOUR rated lines that share most heroes with the current draft (same idea as Closest mode)
       function prepNear(st) {
@@ -15573,7 +15606,7 @@
           gbpTeams,
           gbpGames,
           nextGbpGameId,
-          prepLines,
+          prepLines: prepLines.map(slimLine),
           engWeights: ENG_W,
           laneIcons,
           nextSkillId,
@@ -15582,7 +15615,7 @@
           equipment,
           nextEqId,
         };
-        const blob = new Blob([JSON.stringify(data, null, 2)], {
+        const blob = new Blob([JSON.stringify(data)], {
           type: "application/json",
         });
         const url = URL.createObjectURL(blob);
@@ -15654,6 +15687,7 @@
       }
 
       function applyImportedData(data, opts) {
+        if (Array.isArray(data.prepLines)) data.prepLines = data.prepLines.map(fatLine);
         heroes = (data.heroes || []).map(migrateHero);
         nextHeroId =
           data.nextHeroId ||
@@ -15755,16 +15789,26 @@
       const COACH_LS = "hokCoach.v1";
       const CF = ["tier", "buildPresets", "matchupGood", "matchupWeak", "matchupStrong"];
       let CO = { heroes: {}, prep: {}, del: {}, history: [], init: false };
-      try {
-        Object.assign(CO, JSON.parse(localStorage.getItem(COACH_LS)) || {});
-      } catch (e) {}
+      let booted = false;
+      const bootReady = (async () => {
+        const lines = await storeGet(PREP_LS);
+        if (Array.isArray(lines)) prepLines = lines.map(fatLine);
+        const c = await storeGet(COACH_LS);
+        if (c) Object.assign(CO, c);
+        Object.keys(CO.prep).forEach((k) => (CO.prep[k] = fatLine(CO.prep[k])));
+        booted = true;
+      })();
+      let lastSaved = "";
       let baseHero = null, basePrep = null, baseHist = null;
       const J = JSON.stringify;
       const lineKey = (L) => L.rk || "id:" + L.id;
       const lineSig = (L) => J([L.rating, L.eval]);
       const histSig = (m) => J([m.label, m.slots]);
       function coachSave() {
-        try { localStorage.setItem(COACH_LS, J(CO)); } catch (e) {}
+        if (!booted) return;
+        const prep = Object.fromEntries(Object.entries(CO.prep).map(([k, L]) => [k, slimLine(L)]));
+        const next = J(Object.assign({}, CO, { prep }));
+        if (next !== lastSaved) storeSet(COACH_LS, JSON.parse((lastSaved = next)));
       }
       // compare what is on screen with the base: differences belong to the coach
       function coachCapture() {
@@ -15824,6 +15868,7 @@
       }
       // reads only coach-editable parts; heroes, pro history and equipment are never touched
       function coachImport(data) {
+        data.prepLines = (data.prepLines || []).map(fatLine);
         if (!basePrep) throw new Error("Online data not loaded yet");
         coachCapture();
         const isCoach = data.type === "hok-coach";
@@ -15861,7 +15906,7 @@
       function coachFile() {
         coachCapture();
         return Object.assign(
-          { type: "hok-coach", version: 6, heroes: CO.heroes, prepLines: Object.values(CO.prep),
+          { type: "hok-coach", version: 6, heroes: CO.heroes, prepLines: Object.values(CO.prep).map(slimLine),
             del: CO.del, history: CO.history, engWeights: ENG_W },
           gbpSnapshot(),
         );
@@ -15886,6 +15931,7 @@
       }
 
       async function loadRemoteData(isBackgroundRefresh) {
+        await bootReady;
         try {
           const res = await fetch(REMOTE_DATA_URL + "?t=" + Date.now(), {
             cache: "no-store",
