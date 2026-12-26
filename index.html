@@ -9225,7 +9225,7 @@
         gbpUsedRed = u("lockB");
       }
       // GBP is session state: kept in this browser (localStorage), NOT overwritten by the online data refresh
-      const GBP_LS_KEY = "hokGbpState.v1";
+      const GBP_LS_KEY = "hokGbpState.v1" + (/[?&]admin\b/.test(location.search) ? ".admin" : "");
       let gbpArchive = []; // finished series: {id, ts, teams:{A,B}, games:[]}
       function gbpSnapshot() {
         return { gbpArchive, gbpActive, gbpSwapped, gbpTeams, gbpGames, nextGbpGameId };
@@ -12515,7 +12515,7 @@
         barScale: 1.5,
       };
       const ENG_W_DEFAULT = Object.assign({}, ENG_W);
-      const ENG_LS = "hokEngW.v1";
+      const ENG_LS = "hokEngW.v1" + (/[?&]admin\b/.test(location.search) ? ".admin" : "");
       function applyEngWeights(w) {
         if (!w || typeof w !== "object") return;
         Object.keys(ENG_W_DEFAULT).forEach((k) => {
@@ -13401,7 +13401,7 @@
 
       // ---- Prep lines: drafts you saved yourself. Kept apart from the pro history, so pro statistics stay clean. ----
       let prepLines = [];
-      const PREP_LS = "hokPrepLines.v1";
+      const PREP_LS = "hokPrepLines.v1" + (/[?&]admin\b/.test(location.search) ? ".admin" : "");
       let prepVer = 0,
         prepIdxC = null,
         prepReviewOnly = false; // the bar judges moves by Opening Review ratings only, not by saved full lines
