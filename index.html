@@ -11296,24 +11296,36 @@
       function computeModeStatistik(slotKey, excludeNames) {
         const slotTeam = SLOT_DEFS[SLOT_INDEX[slotKey]].team;
         const slotType = SLOT_DEFS[SLOT_INDEX[slotKey]].type;
-        const matches = history.filter((m) => {
-          if (worseSideOf(m) === slotTeam) return false; // that side's draft was marked weaker: don't learn from it
-          return SLOT_DEFS.every((s) => {
-            if (s.key === slotKey) return true;
-            if (s.type === "ban") return true; // bans never have to match the saved match (picks decide)
-            const v = draft[s.key];
-            if (!v) return true; // this slot isn't filled in the simulation yet, that's fine
-            return m.slots[s.key] === v;
-          });
-        });
+        // real double picks are order-free (red 3 and red 4 are split by the ban phase, so they stay exact)
+        const PAIRS = [
+          ["pick1_red_1", "pick1_red_2"],
+          ["pick1_blue_2", "pick1_blue_3"],
+          ["pick2_blue_1", "pick2_blue_2"],
+        ];
+        const inPair = (k) => PAIRS.some((p) => p.includes(k));
+        const own = PAIRS.find((p) => p.includes(slotKey)) || [slotKey];
         const counts = {};
         let total = 0;
-        matches.forEach((m) => {
-          const h = m.slots[slotKey];
-          if (!h) return; // unfinished match (e.g. a partial scrim): it has no info for this slot, so it does not dilute the percentages
-          if (!excludeNames.includes(h)) {
-            counts[h] = (counts[h] || 0) + 1;
-          }
+        history.forEach((m) => {
+          if (worseSideOf(m) === slotTeam) return;
+          const singles = SLOT_DEFS.every(
+            (s) =>
+              s.key === slotKey || s.type === "ban" || inPair(s.key) ||
+              !draft[s.key] || m.slots[s.key] === draft[s.key],
+          );
+          const pairs = PAIRS.every((p) =>
+            p.every(
+              (k) => k === slotKey || !draft[k] || p.some((o) => m.slots[o] === draft[k]),
+            ),
+          );
+          if (!singles || !pairs) return;
+          // candidates: the hero(es) of this pick (or double pick) not already placed in it
+          const placed = own.filter((k) => k !== slotKey).map((k) => draft[k]);
+          const cands = own.map((k) => m.slots[k]).filter((h) => h && !placed.includes(h));
+          if (!cands.length) return;
+          cands.forEach((h) => {
+            if (!excludeNames.includes(h)) counts[h] = (counts[h] || 0) + 1;
+          });
           total++;
         });
         if (total === 0) return { rows: [], matchCount: 0 };
