@@ -3201,10 +3201,9 @@
       "name": "Meowsen",
       "lane": "MID",
       "role": "Mage",
-      "photo": "img/70e7567ec9ec4dc8.png",
       "sub": "Artillery Mage",
       "jobs": ["Zoner"],
-      "lane2": [],
+      "situationalFlex": [],
       "dmg": "Magic",
       "phase": ["Early", "Balanced"],
       "cc": "No",
@@ -3212,6 +3211,7 @@
       "mob": "Partial",
       "sus": "No",
       "notes": "",
+      "photo": "img/70e7567ec9ec4dc8.png",
       "tier": "S",
       "guide": "",
       "faq": [],
@@ -11679,16 +11679,405 @@
         "pick2_red_1": "Yu Huan",
         "pick2_red_2": "Charlotte"
       }
+    },
+    {
+      "id": 343,
+      "label": "Match #343",
+      "winner": "blue",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Lorion",
+        "ban1_blue_2": "Agudo",
+        "ban2_blue_1": "Meowsen",
+        "ban2_blue_2": "Nuwa",
+        "pick1_blue_1": "Haya",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick2_blue_1": "Sun Bin",
+        "pick2_blue_2": "Dun",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Guan Yu",
+        "ban2_red_1": "Dyadia",
+        "ban2_red_2": "Dolia",
+        "pick1_red_1": "Flowborn support",
+        "pick1_red_2": "Di Renjie",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_red_2": "Pei"
+      }
+    },
+    {
+      "id": 344,
+      "label": "Match #344",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Kui",
+        "ban1_blue_2": "Biron",
+        "ban2_blue_1": "Guan Yu",
+        "ban2_blue_2": "Dharma",
+        "pick1_blue_1": "Dunshan",
+        "pick1_blue_2": "Erin",
+        "pick1_blue_3": "Xiang Yu",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "ban1_red_1": "Haya",
+        "ban1_red_2": "Yu Huan",
+        "ban2_red_1": "Jing",
+        "ban2_red_2": "Zilong",
+        "pick1_red_1": "Mai Shiranui",
+        "pick1_red_2": "Ao Yin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_red_2": "Nezha"
+      }
+    },
+    {
+      "id": 345,
+      "label": "Match #345",
+      "winner": "blue",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Haya",
+        "ban1_blue_2": "Mai Shiranui",
+        "ban2_blue_1": "Luna",
+        "ban2_blue_2": "Jing",
+        "pick1_blue_1": "Meowsen",
+        "pick1_blue_2": "Chano",
+        "pick1_blue_3": "Florentino",
+        "pick2_blue_1": "Lapu Lapu",
+        "pick2_blue_2": "Zilong",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Pei",
+        "ban2_red_1": "Ukyo",
+        "pick1_red_1": "Dyadia",
+        "pick1_red_3": "Heino",
+        "pick1_red_2": "Guan Yu",
+        "pick2_red_1": "Arli",
+        "pick2_red_2": "Yang Jian"
+      }
+    },
+    {
+      "id": 346,
+      "label": "Match #346",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Guan Yu",
+        "ban1_blue_2": "Pei",
+        "ban2_blue_1": "Fatih",
+        "ban2_blue_2": "Zilong",
+        "pick1_blue_1": "Meowsen",
+        "pick1_blue_2": "Zhang Fei",
+        "pick1_blue_3": "Ao Yin",
+        "pick2_blue_1": "Augran",
+        "pick2_blue_2": "Florentino",
+        "ban1_red_1": "Dyadia",
+        "ban1_red_2": "Haya",
+        "ban2_red_1": "Nezha",
+        "ban2_red_2": "Jing",
+        "pick1_red_1": "Dunshan",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_red_3": "Luban no.7",
+        "pick2_red_1": "Dun",
+        "pick2_red_2": "Charlotte"
+      }
+    },
+    {
+      "id": 347,
+      "label": "Match #347",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Meowsen",
+        "ban1_blue_2": "Zhang Fei",
+        "ban2_blue_1": "Pei",
+        "ban2_blue_2": "Jing",
+        "pick1_blue_1": "Lapu Lapu",
+        "pick1_blue_2": "Lorion",
+        "pick1_blue_3": "Zilong",
+        "pick2_blue_1": "Arli",
+        "pick2_blue_2": "Xiang Yu",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Dyadia",
+        "ban2_red_1": "Charlotte",
+        "ban2_red_2": "Biron",
+        "pick1_red_1": "Haya",
+        "pick1_red_2": "Fatih",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Shoyue",
+        "pick2_red_2": "Ukyo"
+      }
+    },
+    {
+      "id": 348,
+      "label": "Match #348",
+      "winner": "blue",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Haya",
+        "ban1_red_1": "Meowsen",
+        "ban1_blue_2": "Dunshan",
+        "ban1_red_2": "Zhang Fei",
+        "pick1_blue_1": "Dyadia",
+        "pick1_blue_2": "Guan Yu",
+        "pick1_blue_3": "Augran",
+        "pick1_red_1": "Pei",
+        "pick1_red_2": "Mozi",
+        "pick1_red_3": "Angela",
+        "ban2_red_1": "Arli",
+        "ban2_blue_1": "Biron",
+        "ban2_red_2": "Nuwa",
+        "ban2_blue_2": "Ata",
+        "pick2_red_1": "Dharma",
+        "pick2_blue_1": "Hou Yi",
+        "pick2_blue_2": "Wang wei",
+        "pick2_red_2": "Chicha"
+      }
+    },
+    {
+      "id": 349,
+      "label": "Match #349",
+      "winner": "blue",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Guan Yu",
+        "ban1_blue_2": "Chano",
+        "ban2_blue_1": "Ukyo",
+        "ban2_blue_2": "Musashi",
+        "pick1_blue_1": "Dyadia",
+        "pick1_blue_2": "Pei",
+        "pick1_blue_3": "Xiang Yu",
+        "pick2_blue_1": "Haya",
+        "pick2_blue_2": "Fang",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Ao Yin",
+        "ban2_red_1": "Mai Shiranui",
+        "ban2_red_2": "Arli",
+        "pick1_red_1": "Biron",
+        "pick1_red_2": "Mozi",
+        "pick1_red_3": "Meowsen",
+        "pick2_red_1": "Chicha",
+        "pick2_red_2": "Agudo"
+      }
+    },
+    {
+      "id": 350,
+      "label": "Match #350",
+      "winner": "blue",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Pei",
+        "ban1_blue_2": "Haya",
+        "ban2_blue_1": "Liu Bang",
+        "ban2_blue_2": "Wang wei",
+        "pick1_blue_1": "Lapu Lapu",
+        "pick1_blue_2": "Chano",
+        "pick1_blue_3": "Mai Shiranui",
+        "pick2_blue_1": "Zilong",
+        "pick2_blue_2": "Dharma",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Meowsen",
+        "ban2_red_1": "Luna",
+        "ban2_red_2": "Ukyo",
+        "pick1_red_1": "Arli",
+        "pick1_red_2": "Dyadia",
+        "pick1_red_3": "Nezha",
+        "pick2_red_1": "Yu Huan",
+        "pick2_red_2": "Guan Yu"
+      }
+    },
+    {
+      "id": 351,
+      "label": "Match #351",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Pei",
+        "ban1_blue_2": "Nuwa",
+        "ban2_blue_1": "Lorion",
+        "ban2_blue_2": "Luna",
+        "pick1_blue_1": "Zhang Fei",
+        "pick1_blue_2": "Flowborn Marksman",
+        "pick1_blue_3": "Yu Huan",
+        "pick2_blue_1": "Augran",
+        "pick2_blue_2": "Fatih",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Meowsen",
+        "ban2_red_1": "Devara",
+        "ban2_red_2": "Jing",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Lian Po",
+        "pick1_red_3": "Florentino",
+        "pick2_red_1": "Feyd",
+        "pick2_red_2": "Garuda"
+      }
+    },
+    {
+      "id": 352,
+      "label": "Match #352",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Meowsen",
+        "ban1_blue_2": "Dunshan",
+        "ban2_blue_1": "Liang",
+        "ban2_blue_2": "Annette",
+        "pick1_blue_1": "Lapu Lapu",
+        "pick1_blue_2": "Ukyo",
+        "pick1_blue_3": "Devara",
+        "pick2_blue_1": "Charlotte",
+        "pick2_blue_2": "Angela",
+        "ban1_red_1": "Pei",
+        "ban1_red_2": "Haya",
+        "ban2_red_1": "Mai Shiranui",
+        "ban2_red_2": "Dharma",
+        "pick1_red_1": "Biron",
+        "pick1_red_2": "Chicha",
+        "pick1_red_3": "Jing",
+        "pick2_red_1": "Lorion",
+        "pick2_red_2": "Lian Po"
+      }
+    },
+    {
+      "id": 353,
+      "label": "Match #353",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Lorion",
+        "ban1_blue_2": "Agudo",
+        "ban2_blue_1": "Zilong",
+        "ban2_blue_2": "Ukyo",
+        "pick1_blue_1": "Haya",
+        "pick1_blue_2": "Pei",
+        "pick1_blue_3": "Lian Po",
+        "pick2_blue_1": "Dun",
+        "pick2_blue_2": "Shoyue",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Guan Yu",
+        "ban2_red_1": "Florentino",
+        "ban2_red_2": "Charlotte",
+        "pick1_red_1": "Biron",
+        "pick1_red_2": "Zhang Fei",
+        "pick1_red_3": "Meowsen",
+        "pick2_red_1": "Feyd",
+        "pick2_red_2": "Di Renjie"
+      }
+    },
+    {
+      "id": 354,
+      "label": "Match #354",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Zhang Fei",
+        "ban1_blue_2": "Guan Yu",
+        "ban2_blue_1": "Dharma",
+        "ban2_blue_2": "Bai Qi",
+        "pick1_blue_1": "Dunshan",
+        "pick1_blue_2": "Garuda",
+        "pick1_blue_3": "Erin",
+        "pick2_blue_1": "Fatih",
+        "pick2_blue_2": "Kaizer",
+        "ban1_red_1": "Haya",
+        "ban1_red_2": "Pei",
+        "ban2_red_1": "Jing",
+        "ban2_red_2": "Dun",
+        "pick1_red_1": "Lorion",
+        "pick1_red_2": "Annette",
+        "pick1_red_3": "Zilong",
+        "pick2_red_1": "Chicha",
+        "pick2_red_2": "Xiang Yu"
+      }
+    },
+    {
+      "id": 355,
+      "label": "Match #355",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Haya",
+        "ban1_blue_2": "Pei",
+        "ban2_blue_1": "Dharma",
+        "ban2_blue_2": "Zilong",
+        "pick1_blue_1": "Dyadia",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Biron",
+        "pick2_blue_1": "Butterfly",
+        "pick2_blue_2": "Yu Huan",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Guan Yu",
+        "ban2_red_1": "Nezha",
+        "ban2_red_2": "Jing",
+        "pick1_red_1": "Chano",
+        "pick1_red_2": "Mozi",
+        "pick1_red_3": "Mai Shiranui",
+        "pick2_red_1": "Florentino",
+        "pick2_red_2": "Ukyo"
+      }
+    },
+    {
+      "id": 356,
+      "label": "Match #356",
+      "winner": "red",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Dunshan",
+        "ban1_blue_2": "Zhang Fei",
+        "ban2_blue_1": "Meowsen",
+        "ban2_blue_2": "Mai Shiranui",
+        "pick1_blue_1": "Ao Yin",
+        "pick1_blue_2": "Lorion",
+        "pick1_blue_3": "Lian Po",
+        "pick2_blue_1": "Devara",
+        "pick2_blue_2": "Jing",
+        "ban1_red_1": "Haya",
+        "ban1_red_2": "Guan Yu",
+        "ban2_red_1": "Luna",
+        "ban2_red_2": "Pei",
+        "pick1_red_1": "Charlotte",
+        "pick1_red_2": "Lapu Lapu",
+        "pick1_red_3": "Chano",
+        "pick2_red_1": "Nuwa",
+        "pick2_red_2": "Kongming"
+      }
+    },
+    {
+      "id": 357,
+      "label": "Match #357",
+      "winner": "blue",
+      "better": "",
+      "slots": {
+        "ban1_blue_1": "Haya",
+        "ban1_blue_2": "Lapu Lapu",
+        "ban2_blue_1": "Xiang Yu",
+        "ban2_blue_2": "Charlotte",
+        "pick1_blue_1": "Guan Yu",
+        "pick1_blue_2": "Jing",
+        "pick1_blue_3": "Zhang Fei",
+        "pick2_blue_1": "Meowsen",
+        "pick2_blue_2": "Flowborn Marksman",
+        "ban1_red_1": "Dunshan",
+        "ban1_red_2": "Ao Yin",
+        "ban2_red_1": "Consort Yu",
+        "ban2_red_2": "Erin",
+        "pick1_red_1": "Dyadia",
+        "pick1_red_2": "Chicha",
+        "pick1_red_3": "Pei",
+        "pick2_red_1": "Ata",
+        "pick2_red_2": "Wang wei"
+      }
     }
   ],
-  "nextHistId": 343,
-  "gbpActive": true,
+  "nextHistId": 358,
+  "gbpActive": false,
   "gbpUsedBlue": [],
   "gbpUsedRed": [],
-  "gbpSwapped": true,
+  "gbpSwapped": false,
   "gbpTeams": { "A": "Team A", "B": "Team B" },
   "gbpGames": [],
-  "nextGbpGameId": 33,
+  "nextGbpGameId": 1,
   "prepLines": [
     {
       "id": 1796631854466,
@@ -12605,17 +12994,6 @@
       "team": "blue",
       "draft": { "pick1_blue_1": "Lorion" },
       "eval": 1
-    },
-    {
-      "id": 1796632862575,
-      "ts": 1796632833871,
-      "label": "Review",
-      "src": "review",
-      "rk": "|pick1_blue_1|Pei",
-      "rating": 2,
-      "team": "blue",
-      "draft": { "pick1_blue_1": "Pei" },
-      "eval": 2
     },
     {
       "id": 1796633661905,
@@ -70000,17 +70378,6 @@
       "eval": 0
     },
     {
-      "id": 1797770588343,
-      "ts": 1797770342515,
-      "label": "Review",
-      "src": "review",
-      "rk": "|pick1_blue_1|Haya",
-      "rating": 0,
-      "team": "blue",
-      "draft": { "pick1_blue_1": "Haya" },
-      "eval": 0
-    },
-    {
       "id": 1797773796294,
       "ts": 1797773584929,
       "label": "Review",
@@ -82547,15 +82914,2138 @@
       "eval": 2
     },
     {
-      "id": 1798101608284,
-      "ts": 1798101164997,
+      "id": 1798276266633,
+      "ts": 1798275520975,
+      "label": "Review",
+      "src": "review",
+      "rk": "|pick1_blue_1|Pei",
+      "rating": 1,
+      "team": "blue",
+      "draft": { "pick1_blue_1": "Pei" },
+      "eval": 1
+    },
+    {
+      "id": 1798275903489,
+      "ts": 1798275585780,
       "label": "Review",
       "src": "review",
       "rk": "|pick1_blue_1|Meowsen",
-      "rating": 1,
+      "rating": 2,
       "team": "blue",
       "draft": { "pick1_blue_1": "Meowsen" },
+      "eval": 2
+    },
+    {
+      "id": 1798276506580,
+      "ts": 1798275598226,
+      "label": "Review",
+      "src": "review",
+      "rk": "|pick1_blue_1|Haya",
+      "rating": 1,
+      "team": "blue",
+      "draft": { "pick1_blue_1": "Haya" },
       "eval": 1
+    },
+    {
+      "id": 1798276306856,
+      "ts": 1798275624025,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya|pair|Kui+Xiao Qiao",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya" },
+      "pair": ["Kui", "Xiao Qiao"],
+      "pairSlots": ["pick1_red_1", "pick1_red_2"],
+      "eval": -2
+    },
+    {
+      "id": 1798276141490,
+      "ts": 1798275637610,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya|pair|Lapu Lapu+Lorion",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya" },
+      "pair": ["Lapu Lapu", "Lorion"],
+      "pairSlots": ["pick1_red_1", "pick1_red_2"],
+      "eval": -2
+    },
+    {
+      "id": 1798275750400,
+      "ts": 1798275707330,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya|pair|Di Renjie+Flowborn support",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya" },
+      "pair": ["Di Renjie", "Flowborn support"],
+      "pairSlots": ["pick1_red_1", "pick1_red_2"],
+      "eval": -1
+    },
+    {
+      "id": 1798276525127,
+      "ts": 1798275865624,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya|pair|Arli+Dyadia",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya" },
+      "pair": ["Arli", "Dyadia"],
+      "pairSlots": ["pick1_red_1", "pick1_red_2"],
+      "eval": -1
+    },
+    {
+      "id": 1798276682281,
+      "ts": 1798275904190,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Agudo",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Agudo" },
+      "eval": -1
+    },
+    {
+      "id": 1798276902526,
+      "ts": 1798275912725,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Lapu Lapu",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Lapu Lapu" },
+      "eval": -1
+    },
+    {
+      "id": 1798276130794,
+      "ts": 1798275912725,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Chano",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Chano" },
+      "eval": -1
+    },
+    {
+      "id": 1798276446320,
+      "ts": 1798275912725,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Biron",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Biron" },
+      "eval": -1
+    },
+    {
+      "id": 1798276799502,
+      "ts": 1798276012600,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Dharma",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Dharma" },
+      "eval": -1
+    },
+    {
+      "id": 1798276649761,
+      "ts": 1798276012601,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Nuwa",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Nuwa" },
+      "eval": -1
+    },
+    {
+      "id": 1798276230871,
+      "ts": 1798276012601,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Pei",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Pei" },
+      "eval": -1
+    },
+    {
+      "id": 1798276853659,
+      "ts": 1798276012602,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Zilong",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Zilong" },
+      "eval": -1
+    },
+    {
+      "id": 1798276902223,
+      "ts": 1798276012602,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Dyadia",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Dyadia" },
+      "eval": -1
+    },
+    {
+      "id": 1798276038092,
+      "ts": 1798276012602,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Arli",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Arli" },
+      "eval": -1
+    },
+    {
+      "id": 1798276139157,
+      "ts": 1798276012602,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Fatih",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Fatih" },
+      "eval": -1
+    },
+    {
+      "id": 1798276652883,
+      "ts": 1798276066741,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Garuda",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Garuda" },
+      "eval": -1
+    },
+    {
+      "id": 1798276337539,
+      "ts": 1798276087819,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Lian Po",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Lian Po" },
+      "eval": 0
+    },
+    {
+      "id": 1798276361985,
+      "ts": 1798276087820,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Ying",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Ying" },
+      "eval": 0
+    },
+    {
+      "id": 1798276620913,
+      "ts": 1798276114140,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Charlotte",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Charlotte" },
+      "eval": 0
+    },
+    {
+      "id": 1798276175364,
+      "ts": 1798276114140,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Guan Yu",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Guan Yu" },
+      "eval": 0
+    },
+    {
+      "id": 1798276647391,
+      "ts": 1798276114140,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Yu Huan",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Yu Huan" },
+      "eval": 0
+    },
+    {
+      "id": 1798276739198,
+      "ts": 1798276132460,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya|pair|Dunshan+Erin",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya" },
+      "pair": ["Dunshan", "Erin"],
+      "pairSlots": ["pick1_red_1", "pick1_red_2"],
+      "eval": 0
+    },
+    {
+      "id": 1798276681540,
+      "ts": 1798276147137,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya|pair|Dolia+Yang Jian",
+      "rating": 0,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya" },
+      "pair": ["Dolia", "Yang Jian"],
+      "pairSlots": ["pick1_red_1", "pick1_red_2"],
+      "eval": 0
+    },
+    {
+      "id": 1798276757666,
+      "ts": 1798276188002,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Zhang Fei",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Zhang Fei" },
+      "eval": -2
+    },
+    {
+      "id": 1798276872051,
+      "ts": 1798276188002,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Ao Yin",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Ao Yin" },
+      "eval": -2
+    },
+    {
+      "id": 1798276562760,
+      "ts": 1798276188003,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Lorion",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Lorion" },
+      "eval": -2
+    },
+    {
+      "id": 1798277074696,
+      "ts": 1798276188003,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya|pick1_red_1|Meowsen",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Haya", "pick1_red_1": "Meowsen" },
+      "eval": -2
+    },
+    {
+      "id": 1798276800889,
+      "ts": 1798276439379,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Lapu Lapu",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Lapu Lapu"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798276629554,
+      "ts": 1798276439379,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Zhang Fei",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Zhang Fei"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277341063,
+      "ts": 1798276439380,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Zilong",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Zilong"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277254396,
+      "ts": 1798276439381,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Dyadia",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Dyadia"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277089215,
+      "ts": 1798276439381,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Yang Jian",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Yang Jian"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277024388,
+      "ts": 1798276439381,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Dolia",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Dolia"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798276526493,
+      "ts": 1798276439381,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Devara",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Devara"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798276787053,
+      "ts": 1798276439381,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Dun",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Dun"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798276714126,
+      "ts": 1798276439381,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Luara",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Luara"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798276828408,
+      "ts": 1798276469445,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Arli",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798277400257,
+      "ts": 1798276469445,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Fatih",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Fatih"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798277056443,
+      "ts": 1798276518328,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Guan Yu",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Guan Yu"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798276917554,
+      "ts": 1798276518328,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Lian Po",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Lian Po"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798276864676,
+      "ts": 1798276527702,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Chicha",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Chicha"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798276795395,
+      "ts": 1798276527703,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Flowborn Marksman",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Flowborn Marksman"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798277486631,
+      "ts": 1798276527703,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Erin",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Erin"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798276973071,
+      "ts": 1798276545252,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pick1_blue_2|Dunshan",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Dunshan"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798277053077,
+      "ts": 1798276562434,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pair|Dolia+Yang Jian",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support"
+      },
+      "pair": ["Dolia", "Yang Jian"],
+      "pairSlots": ["pick1_blue_2", "pick1_blue_3"],
+      "eval": 1
+    },
+    {
+      "id": 1798276770113,
+      "ts": 1798276588113,
+      "label": "Review pair",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support|pair|Dunshan+Erin",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support"
+      },
+      "pair": ["Dunshan", "Erin"],
+      "pairSlots": ["pick1_blue_2", "pick1_blue_3"],
+      "eval": 0
+    },
+    {
+      "id": 1798276732345,
+      "ts": 1798276696857,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Nuwa",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Nuwa"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798276959331,
+      "ts": 1798276696857,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Garuda",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Garuda"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798276873767,
+      "ts": 1798276727139,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Agudo",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Agudo"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277615774,
+      "ts": 1798276731280,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Dharma",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Dharma"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277703395,
+      "ts": 1798276738563,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Lorion",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Lorion"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798276880279,
+      "ts": 1798276738563,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Biron",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277251065,
+      "ts": 1798276741760,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Mai Shiranui",
+      "rating": 0,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Mai Shiranui"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798277165221,
+      "ts": 1798276747212,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Yixing",
+      "rating": -1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Yixing"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277161118,
+      "ts": 1798276756236,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Pei",
+      "rating": -1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Pei"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277758446,
+      "ts": 1798276765301,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Charlotte",
+      "rating": -1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Charlotte"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277443718,
+      "ts": 1798276803144,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Xiao Qiao",
+      "rating": 0,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Xiao Qiao"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798277450883,
+      "ts": 1798276857169,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih|pick1_red_3|Meowsen",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Meowsen"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277265209,
+      "ts": 1798276898812,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Lorion",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Lorion"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277689394,
+      "ts": 1798276898812,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Meowsen",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Meowsen"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277684028,
+      "ts": 1798276898812,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Garuda",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Garuda"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277244910,
+      "ts": 1798276911951,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Agudo",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Agudo"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277499120,
+      "ts": 1798276971679,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Dun",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Dun"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277175398,
+      "ts": 1798276983302,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Nuwa",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Nuwa"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798277512433,
+      "ts": 1798276983302,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Yu Huan",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Yu Huan"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798277654592,
+      "ts": 1798277085389,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Zhang Fei",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Zhang Fei"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278080618,
+      "ts": 1798277085389,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Lapu Lapu",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Lapu Lapu"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277576025,
+      "ts": 1798277085390,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Dyadia",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Dyadia"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277412555,
+      "ts": 1798277101145,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Lian Po",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Lian Po"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278061990,
+      "ts": 1798277101145,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Dun",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Dun"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278055075,
+      "ts": 1798277101145,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Dolia",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Dolia"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798277828992,
+      "ts": 1798277105728,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao|pick2_blue_1|Sun Bin",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Sun Bin"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798277483204,
+      "ts": 1798277246803,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao>Sun Bin>Dun|pick2_red_2|Agudo",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Sun Bin",
+        "pick2_blue_2": "Dun",
+        "pick2_red_2": "Agudo"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277584679,
+      "ts": 1798277246803,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao>Sun Bin>Dun|pick2_red_2|Han Xin",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Sun Bin",
+        "pick2_blue_2": "Dun",
+        "pick2_red_2": "Han Xin"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277415456,
+      "ts": 1798277246803,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao>Sun Bin>Dun|pick2_red_2|Zilong",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Sun Bin",
+        "pick2_blue_2": "Dun",
+        "pick2_red_2": "Zilong"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277811687,
+      "ts": 1798277250768,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao>Sun Bin>Dun|pick2_red_2|Ying",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Sun Bin",
+        "pick2_blue_2": "Dun",
+        "pick2_red_2": "Ying"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798277982439,
+      "ts": 1798277254167,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron>Xiao Qiao>Sun Bin>Dun|pick2_red_2|Pei",
+      "rating": 0,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao",
+        "pick2_blue_1": "Sun Bin",
+        "pick2_blue_2": "Dun",
+        "pick2_red_2": "Pei"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798277530703,
+      "ts": 1798277277376,
+      "label": "Review",
+      "src": "review",
+      "rk": "Haya>Di Renjie>Flowborn support>Arli>Fatih>Biron|pick2_red_1|Xiao Qiao",
+      "rating": -1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Haya",
+        "pick1_red_1": "Di Renjie",
+        "pick1_red_2": "Flowborn support",
+        "pick1_blue_2": "Arli",
+        "pick1_blue_3": "Fatih",
+        "pick1_red_3": "Biron",
+        "pick2_red_1": "Xiao Qiao"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278099059,
+      "ts": 1798277441862,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan|pick1_red_1|Mai Shiranui",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Dunshan", "pick1_red_1": "Mai Shiranui" },
+      "eval": -2
+    },
+    {
+      "id": 1798278427101,
+      "ts": 1798277441863,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan|pick1_red_1|Ao Yin",
+      "rating": 2,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Dunshan", "pick1_red_1": "Ao Yin" },
+      "eval": -2
+    },
+    {
+      "id": 1798278450180,
+      "ts": 1798277492534,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan|pick1_red_1|Zhang Fei",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Dunshan", "pick1_red_1": "Zhang Fei" },
+      "eval": -1
+    },
+    {
+      "id": 1798278085106,
+      "ts": 1798277492535,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan|pick1_red_1|Lapu Lapu",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Dunshan", "pick1_red_1": "Lapu Lapu" },
+      "eval": -1
+    },
+    {
+      "id": 1798278187274,
+      "ts": 1798277492535,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan|pick1_red_1|Lorion",
+      "rating": 1,
+      "team": "red",
+      "draft": { "pick1_blue_1": "Dunshan", "pick1_red_1": "Lorion" },
+      "eval": -1
+    },
+    {
+      "id": 1798277861378,
+      "ts": 1798277803968,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Erin",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Erin"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278111069,
+      "ts": 1798277803969,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Lorion",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Lorion"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277994640,
+      "ts": 1798277803970,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Biron",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Biron"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278651881,
+      "ts": 1798277803971,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Yu Huan",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Yu Huan"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278591876,
+      "ts": 1798277803971,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Haya",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Haya"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278239696,
+      "ts": 1798277803971,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Arli",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Arli"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798278383218,
+      "ts": 1798277803971,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Yixing",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Yixing"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798277876775,
+      "ts": 1798277814930,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Chano",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Chano"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278542869,
+      "ts": 1798277814930,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Devara",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Devara"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278013149,
+      "ts": 1798277814930,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Nuwa",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Nuwa"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278391893,
+      "ts": 1798277814930,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Fatih",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Fatih"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278294034,
+      "ts": 1798277833235,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Xiang Yu",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798278693369,
+      "ts": 1798277839827,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui|pick1_blue_2|Ata",
+      "rating": 0,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Ata"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798278802769,
+      "ts": 1798277975227,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Zhang Fei",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Zhang Fei"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278202770,
+      "ts": 1798277975228,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Dharma",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Dharma"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278644383,
+      "ts": 1798277975228,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Lapu Lapu",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lapu Lapu"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278613865,
+      "ts": 1798277975228,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Biron",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Biron"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278274543,
+      "ts": 1798277975229,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Fatih",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Fatih"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278621850,
+      "ts": 1798277975230,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Guan Yu",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Guan Yu"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278323863,
+      "ts": 1798278061584,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Lian Po",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798278118585,
+      "ts": 1798278064622,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Pei",
+      "rating": 0,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Pei"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798279033598,
+      "ts": 1798278083701,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Devara",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Devara"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798279108687,
+      "ts": 1798278116866,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin|pick1_red_3|Agudo",
+      "rating": 0,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Agudo"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798278541186,
+      "ts": 1798278189352,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Dharma",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Dharma"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278357686,
+      "ts": 1798278198891,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Guan Yu",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Guan Yu"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798278845287,
+      "ts": 1798278198891,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Devara",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798278506666,
+      "ts": 1798278198891,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Fatih",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Fatih"
+      },
+      "eval": -2
+    },
+    {
+      "id": 1798278558316,
+      "ts": 1798278315619,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Agudo",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Agudo"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798279060361,
+      "ts": 1798278315620,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Zilong",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Zilong"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278385449,
+      "ts": 1798278315620,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po|pick2_red_1|Yang Jian",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Yang Jian"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278816702,
+      "ts": 1798278371964,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Lorion",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798279115973,
+      "ts": 1798278371964,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Yu Huan",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Yu Huan"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798279067005,
+      "ts": 1798278380110,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Nuwa",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Nuwa"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278691488,
+      "ts": 1798278380110,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Haya",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Haya"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278775926,
+      "ts": 1798278417518,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Meowsen",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Meowsen"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798279355401,
+      "ts": 1798278544314,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Zilong",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Zilong"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278728185,
+      "ts": 1798278544314,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Jing",
+      "rating": 2,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Jing"
+      },
+      "eval": 2
+    },
+    {
+      "id": 1798278592795,
+      "ts": 1798278547512,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara|pick2_blue_1|Ukyo",
+      "rating": 1,
+      "team": "blue",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Ukyo"
+      },
+      "eval": 1
+    },
+    {
+      "id": 1798279078676,
+      "ts": 1798278615602,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara>Lorion>Ukyo|pick2_red_2|Nezha",
+      "rating": 0,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "pick2_red_2": "Nezha"
+      },
+      "eval": 0
+    },
+    {
+      "id": 1798279667643,
+      "ts": 1798278672342,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara>Lorion>Ukyo|pick2_red_2|Agudo",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "pick2_red_2": "Agudo"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798279352536,
+      "ts": 1798278672343,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara>Lorion>Ukyo|pick2_red_2|Han Xin",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "pick2_red_2": "Han Xin"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798278833721,
+      "ts": 1798278672343,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara>Lorion>Ukyo|pick2_red_2|Zilong",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "pick2_red_2": "Zilong"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798279575456,
+      "ts": 1798278672343,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara>Lorion>Ukyo|pick2_red_2|Ying",
+      "rating": 1,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "pick2_red_2": "Ying"
+      },
+      "eval": -1
+    },
+    {
+      "id": 1798279327674,
+      "ts": 1798278681519,
+      "label": "Review",
+      "src": "review",
+      "rk": "Dunshan>Ao Yin>Mai Shiranui>Xiang Yu>Erin>Lian Po>Devara>Lorion>Ukyo|pick2_red_2|Dun",
+      "rating": 2,
+      "team": "red",
+      "draft": {
+        "pick1_blue_1": "Dunshan",
+        "pick1_red_1": "Ao Yin",
+        "pick1_red_2": "Mai Shiranui",
+        "pick1_blue_2": "Xiang Yu",
+        "pick1_blue_3": "Erin",
+        "pick1_red_3": "Lian Po",
+        "pick2_red_1": "Devara",
+        "pick2_blue_1": "Lorion",
+        "pick2_blue_2": "Ukyo",
+        "pick2_red_2": "Dun"
+      },
+      "eval": -2
     }
   ],
   "engWeights": {
