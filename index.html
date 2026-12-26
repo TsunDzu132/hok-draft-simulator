@@ -891,16 +891,62 @@
         line-height: 1.35;
       }
       /* compact equipment grid: small icons, name only on tap/hover */
-      #eqGroupedWrap .hero-grid,#eqResultGrid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;}
-      #eqGroupedWrap .eq-grid-name,#eqResultGrid .eq-grid-name{display:none;}
-      #eqGroupedWrap .eq-grid-price,#eqResultGrid .eq-grid-price{font-size:9px;top:3px;right:3px;padding:0 4px;}
-      #eqGroupedWrap .eq-grid-stat,#eqResultGrid .eq-grid-stat{font-size:9px;padding:2px 2px 4px;}
+      #eqGroupedWrap .hero-grid,
+      #eqResultGrid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 8px;
+      }
+      #eqGroupedWrap .eq-grid-name,
+      #eqResultGrid .eq-grid-name {
+        display: none;
+      }
+      #eqGroupedWrap .eq-grid-price,
+      #eqResultGrid .eq-grid-price {
+        font-size: 9px;
+        top: 3px;
+        right: 3px;
+        padding: 0 4px;
+      }
+      #eqGroupedWrap .eq-grid-stat,
+      #eqResultGrid .eq-grid-stat {
+        font-size: 9px;
+        padding: 2px 2px 4px;
+      }
       /* Mechanics: video cards with thumbnails */
-      .mech-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px;}
-      .mech-video{display:block;text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--bg2);border-radius:var(--rl);overflow:hidden;transition:all .15s;}
-      .mech-video:hover{border-color:var(--amber-b);transform:translateY(-2px);}
-      .mech-video img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg4);}
-      .mech-video span{display:block;padding:8px 10px;font-size:12px;font-weight:600;line-height:1.35;}
+      .mech-videos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .mech-video {
+        display: block;
+        text-decoration: none;
+        color: var(--text);
+        border: 1px solid var(--border);
+        background: var(--bg2);
+        border-radius: var(--rl);
+        overflow: hidden;
+        transition: all 0.15s;
+      }
+      .mech-video:hover {
+        border-color: var(--amber-b);
+        transform: translateY(-2px);
+      }
+      .mech-video img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        background: var(--bg4);
+      }
+      .mech-video span {
+        display: block;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
       .eq-filterbar {
         display: flex;
         gap: 8px;
@@ -4973,9 +5019,18 @@
                 <button class="sm" onclick="resetEqFilters()">Reset</button>
               </div>
               <div id="eqGroupedWrap">
-                <div id="eqSecADVANCED"><div class="stitle" style="margin-top: 0">Advanced</div><div class="hero-grid" id="eqAdvancedGrid"></div></div>
-                <div id="eqSecINTERMEDIATE"><div class="stitle">Intermediate</div><div class="hero-grid" id="eqIntermediateGrid"></div></div>
-                <div id="eqSecBASIC"><div class="stitle">Basic</div><div class="hero-grid" id="eqBasicGrid"></div></div>
+                <div id="eqSecADVANCED">
+                  <div class="stitle" style="margin-top: 0">Advanced</div>
+                  <div class="hero-grid" id="eqAdvancedGrid"></div>
+                </div>
+                <div id="eqSecINTERMEDIATE">
+                  <div class="stitle">Intermediate</div>
+                  <div class="hero-grid" id="eqIntermediateGrid"></div>
+                </div>
+                <div id="eqSecBASIC">
+                  <div class="stitle">Basic</div>
+                  <div class="hero-grid" id="eqBasicGrid"></div>
+                </div>
               </div>
               <div id="eqResultWrap" style="display: none">
                 <div
@@ -9226,8 +9281,16 @@
       }
       // GBP is session state: kept in this browser (localStorage), NOT overwritten by the online data refresh
       const GBP_LS_KEY = "hokGbpState.v1";
+      let gbpArchive = []; // finished series: {id, ts, teams:{A,B}, games:[]}
       function gbpSnapshot() {
-        return { gbpActive, gbpSwapped, gbpTeams, gbpGames, nextGbpGameId };
+        return {
+          gbpArchive,
+          gbpActive,
+          gbpSwapped,
+          gbpTeams,
+          gbpGames,
+          nextGbpGameId,
+        };
       }
       function saveGBPLocal() {
         try {
@@ -9236,6 +9299,11 @@
       }
       function gbpApply(d) {
         d = d || {};
+        gbpArchive = [
+          ...new Map(
+            gbpArchive.concat(d.gbpArchive || []).map((x) => [x.id, x]),
+          ).values(),
+        ];
         gbpActive = !!d.gbpActive;
         gbpSwapped = !!d.gbpSwapped;
         gbpTeams = {
@@ -9253,6 +9321,7 @@
                 lockB: Array.isArray(g.lockB) ? g.lockB : [],
                 ts: g.ts || 0,
                 legacy: !!g.legacy,
+                winner: g.winner === "A" || g.winner === "B" ? g.winner : "",
               }))
           : [];
         // old format (plain lists, no games): keep them as one "Earlier" entry so existing locks are not lost
@@ -10524,16 +10593,36 @@
         return `<div class="havatar-ph ${cls}">${initial}</div>`;
       }
 
-      const EQ_TIERS=[['ADVANCED','Advanced'],['INTERMEDIATE','Intermediate'],['BASIC','Basic']];
-      function eqTier(e){ return e.status==='BASIC'?'BASIC':e.status==='INTERMEDIATE'?'INTERMEDIATE':'ADVANCED'; }
-      function eqTierLabel(e){ return (EQ_TIERS.find(t=>t[0]===eqTier(e))||[])[1]; }
-      function renderEqTierTabs(){
-        const el=document.getElementById('eqTierTabs'); if(!el) return;
-        const n=t=>equipment.filter(e=>eqTier(e)===t).length;
-        el.innerHTML=EQ_TIERS.map(t=>`<div class="eq-cat-btn ${eqTierFilter===t[0]?'active':''}" onclick="setEqTier('${t[0]}')">${t[1]} (${n(t[0])})</div>`).join('')
-          +`<div class="eq-cat-btn ${eqTierFilter==='ALL'?'active':''}" onclick="setEqTier('ALL')">All (${equipment.length})</div>`;
+      const EQ_TIERS = [
+        ["ADVANCED", "Advanced"],
+        ["INTERMEDIATE", "Intermediate"],
+        ["BASIC", "Basic"],
+      ];
+      function eqTier(e) {
+        return e.status === "BASIC"
+          ? "BASIC"
+          : e.status === "INTERMEDIATE"
+            ? "INTERMEDIATE"
+            : "ADVANCED";
       }
-      function setEqTier(t){ eqTierFilter=t; renderEquipmentGrid(); }
+      function eqTierLabel(e) {
+        return (EQ_TIERS.find((t) => t[0] === eqTier(e)) || [])[1];
+      }
+      function renderEqTierTabs() {
+        const el = document.getElementById("eqTierTabs");
+        if (!el) return;
+        const n = (t) => equipment.filter((e) => eqTier(e) === t).length;
+        el.innerHTML =
+          EQ_TIERS.map(
+            (t) =>
+              `<div class="eq-cat-btn ${eqTierFilter === t[0] ? "active" : ""}" onclick="setEqTier('${t[0]}')">${t[1]} (${n(t[0])})</div>`,
+          ).join("") +
+          `<div class="eq-cat-btn ${eqTierFilter === "ALL" ? "active" : ""}" onclick="setEqTier('ALL')">All (${equipment.length})</div>`;
+      }
+      function setEqTier(t) {
+        eqTierFilter = t;
+        renderEquipmentGrid();
+      }
 
       function renderEqCategoryTabs() {
         const el = document.getElementById("eqCategoryTabs");
@@ -10616,7 +10705,8 @@
         );
         if (eqCategoryFilter !== "ALL")
           list = list.filter((e) => e.category === eqCategoryFilter);
-        if (eqTierFilter !== "ALL" && !q) list = list.filter((e) => eqTier(e) === eqTierFilter); // typing a search looks through all tiers
+        if (eqTierFilter !== "ALL" && !q)
+          list = list.filter((e) => eqTier(e) === eqTierFilter); // typing a search looks through all tiers
         eqStatFilters.forEach((k) => {
           list = list.filter((e) => eqHasStat(e, k));
         });
@@ -10658,7 +10748,10 @@
           const items = list.filter((e) => eqTier(e) === t),
             sec = document.getElementById("eqSec" + t);
           sec.style.display =
-            (eqTierFilter === "ALL" || eqTierFilter === t || q) && (!q || items.length) ? "block" : "none";
+            (eqTierFilter === "ALL" || eqTierFilter === t || q) &&
+            (!q || items.length)
+              ? "block"
+              : "none";
           document.getElementById("eq" + lbl + "Grid").innerHTML = items.length
             ? items.map((e) => eqGridCardHTML(e)).join("")
             : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text3);font-size:12px;">No ${lbl.toLowerCase()} items yet.</div>`;
@@ -10676,7 +10769,7 @@
                 .filter(Boolean)
                 .join(" · ")}</div>`
             : "";
-        return `<div class="eq-grid-card" title="${String(eq.name).replace(/"/g,'&quot;')}" onclick="openEquipmentDetail(${eq.id})">
+        return `<div class="eq-grid-card" title="${String(eq.name).replace(/"/g, "&quot;")}" onclick="openEquipmentDetail(${eq.id})">
     <div class="eq-grid-photo">${eq.photo ? `<img src="${photoSrc(eq.photo)}"/>` : eq.name.charAt(0).toUpperCase()}</div>
     ${eq.price ? `<div class="eq-grid-price">${eq.price}g</div>` : ""}
     <div class="eq-grid-name">${eq.name}</div>
@@ -11310,18 +11403,26 @@
           if (worseSideOf(m) === slotTeam) return;
           const singles = SLOT_DEFS.every(
             (s) =>
-              s.key === slotKey || s.type === "ban" || inPair(s.key) ||
-              !draft[s.key] || m.slots[s.key] === draft[s.key],
+              s.key === slotKey ||
+              s.type === "ban" ||
+              inPair(s.key) ||
+              !draft[s.key] ||
+              m.slots[s.key] === draft[s.key],
           );
           const pairs = PAIRS.every((p) =>
             p.every(
-              (k) => k === slotKey || !draft[k] || p.some((o) => m.slots[o] === draft[k]),
+              (k) =>
+                k === slotKey ||
+                !draft[k] ||
+                p.some((o) => m.slots[o] === draft[k]),
             ),
           );
           if (!singles || !pairs) return;
           // candidates: the hero(es) of this pick (or double pick) not already placed in it
           const placed = own.filter((k) => k !== slotKey).map((k) => draft[k]);
-          const cands = own.map((k) => m.slots[k]).filter((h) => h && !placed.includes(h));
+          const cands = own
+            .map((k) => m.slots[k])
+            .filter((h) => h && !placed.includes(h));
           if (!cands.length) return;
           cands.forEach((h) => {
             if (!excludeNames.includes(h)) counts[h] = (counts[h] || 0) + 1;
@@ -13403,24 +13504,33 @@
         prepIdxC = null,
         prepReviewOnly = false; // the bar judges moves by Opening Review ratings only, not by saved full lines
       // IndexedDB storage (far larger than localStorage)
-      let dbP = null, warned = false;
+      let dbP = null,
+        warned = false;
       function idb(mode, run) {
-        dbP = dbP || new Promise((ok, no) => {
-          const r = indexedDB.open("hokDraft", 1);
-          r.onupgradeneeded = () => r.result.createObjectStore("kv");
-          r.onsuccess = () => ok(r.result);
-          r.onerror = () => no(r.error);
-        });
-        return dbP.then((db) => new Promise((ok, no) => {
-          const t = db.transaction("kv", mode), q = run(t.objectStore("kv"));
-          t.oncomplete = () => ok(q.result);
-          t.onerror = t.onabort = () => no(t.error);
-        }));
+        dbP =
+          dbP ||
+          new Promise((ok, no) => {
+            const r = indexedDB.open("hokDraft", 1);
+            r.onupgradeneeded = () => r.result.createObjectStore("kv");
+            r.onsuccess = () => ok(r.result);
+            r.onerror = () => no(r.error);
+          });
+        return dbP.then(
+          (db) =>
+            new Promise((ok, no) => {
+              const t = db.transaction("kv", mode),
+                q = run(t.objectStore("kv"));
+              t.oncomplete = () => ok(q.result);
+              t.onerror = t.onabort = () => no(t.error);
+            }),
+        );
       }
       // IndexedDB first, then whatever the old version left in localStorage
       async function storeGet(k) {
         let v;
-        try { v = await idb("readonly", (o) => o.get(k)); } catch (e) {}
+        try {
+          v = await idb("readonly", (o) => o.get(k));
+        } catch (e) {}
         if (v !== undefined) return v;
         try {
           const old = JSON.parse(localStorage.getItem(k));
@@ -13432,20 +13542,33 @@
         return idb("readwrite", (o) => o.put(v, k))
           .then(() => localStorage.removeItem(k))
           .catch(() => {
-            try { localStorage.setItem(k, JSON.stringify(v)); }
-            catch (e) {
-              if (!warned) alert("Could not save in this browser. Export your data now.");
+            try {
+              localStorage.setItem(k, JSON.stringify(v));
+            } catch (e) {
+              if (!warned)
+                alert("Could not save in this browser. Export your data now.");
               warned = true;
             }
           });
       }
       // only filled slots are stored; the app works with all slots
-      const slimLine = (L) => !L.draft ? L : Object.assign({}, L, {
-        draft: Object.fromEntries(Object.entries(L.draft).filter((x) => x[1])),
-      });
-      const fatLine = (L) => !L.draft ? L : Object.assign({}, L, {
-        draft: Object.assign(Object.fromEntries(SLOT_DEFS.map((d) => [d.key, null])), L.draft),
-      });
+      const slimLine = (L) =>
+        !L.draft
+          ? L
+          : Object.assign({}, L, {
+              draft: Object.fromEntries(
+                Object.entries(L.draft).filter((x) => x[1]),
+              ),
+            });
+      const fatLine = (L) =>
+        !L.draft
+          ? L
+          : Object.assign({}, L, {
+              draft: Object.assign(
+                Object.fromEntries(SLOT_DEFS.map((d) => [d.key, null])),
+                L.draft,
+              ),
+            });
       function savePrepLocal() {
         prepVer++;
         storeSet(PREP_LS, prepLines.map(slimLine));
@@ -13526,7 +13649,7 @@
         for (let j = i + 1; j < pk.length; j++) if (draft[pk[j]]) return null;
         return pf;
       }
-      
+
       // Rating (acting-team view) you gave to the exact pair A+B for slots s1,s2 at the current position, or null
       // Position not rated exactly: use YOUR rated lines that share most heroes with the current draft (same idea as Closest mode)
       function prepNear(st) {
@@ -15343,6 +15466,7 @@
   `;
         renderGBPPoolView();
         renderGBPReview();
+        renderGBPArchive();
       }
 
       function setGBPName(t, v) {
@@ -15378,10 +15502,17 @@
       function confirmResetGBP() {
         const n = gbpGames.length;
         document.getElementById("confirmText").innerHTML =
-          `Reset the whole GBP series? <strong>${n} game${n === 1 ? "" : "s"}</strong> (hero locks and draft history) will be cleared. Team names are kept.`;
+          `Reset the whole GBP series? <strong>${n} game${n === 1 ? "" : "s"}</strong> will be saved to Scrim History and hero locks cleared. Team names are kept.`;
         const b = document.getElementById("confirmBtn");
         b.style.display = "inline-block";
         b.onclick = function () {
+          if (gbpGames.length)
+            gbpArchive.push({
+              id: Date.now(),
+              ts: gbpGames[0].ts || Date.now(),
+              teams: Object.assign({}, gbpTeams),
+              games: gbpGames,
+            });
           gbpGames = [];
           gbpReviewId = null;
           rebuildGBPLocks();
@@ -15545,6 +15676,61 @@
 
       // Full draft of any saved game, in real draft order (first ban to last pick)
       let gbpReviewId = null;
+      function setGameWinner(id, w) {
+        const g = gbpGames.find((x) => x.id === id);
+        if (!g) return;
+        g.winner = g.winner === w ? "" : w;
+        saveGBPLocal();
+        renderGBPTab();
+      }
+      function deleteSeries(id) {
+        if (!confirm("Delete this series from Scrim History?")) return;
+        gbpArchive = gbpArchive.filter((x) => x.id !== id);
+        saveGBPLocal();
+        renderGBPTab();
+      }
+      function renderGBPArchive() {
+        const after = document.getElementById("gbpReviewView");
+        if (!after) return;
+        let el = document.getElementById("gbpArchiveView");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "gbpArchiveView";
+          after.after(el);
+        }
+        const rows = gbpArchive
+          .slice()
+          .sort((a, b) => b.ts - a.ts)
+          .map((se) => {
+            const A = homeEsc(se.teams.A),
+              B = homeEsc(se.teams.B);
+            const wins = (t) => se.games.filter((g) => g.winner === t).length;
+            const date = new Date(se.ts).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            });
+            const games = se.games
+              .map((g, n) => {
+                const picks = (side) =>
+                  SLOT_DEFS.filter((d) => d.team === side && d.type === "pick")
+                    .map((d) => g.draft && g.draft[d.key])
+                    .filter(Boolean)
+                    .map(homeEsc)
+                    .join(", ");
+                const nm = (side) => (g.sideA === side ? A : B);
+                return `<div style="margin-top:8px;font-size:12px;"><strong>Game ${n + 1}</strong> · Winner: ${g.winner ? (g.winner === "A" ? A : B) : "not set"}
+              <div style="color:var(--blue);">${nm("blue")}: ${picks("blue")}</div>
+              <div style="color:var(--red);">${nm("red")}: ${picks("red")}</div></div>`;
+              })
+              .join("");
+            return `<details style="margin-top:8px;"><summary>${date} · ${A} ${wins("A")} - ${wins("B")} ${B} · ${se.games.length} game(s)</summary>${games}
+            <button class="sm danger" style="margin-top:8px;" onclick="deleteSeries(${se.id})">Delete series</button></details>`;
+          })
+          .join("");
+        el.innerHTML = `<div class="card" style="margin-top:12px;"><div class="clabel">Scrim History</div>${rows || "No finished series yet. Reset Series saves the current one here."}</div>`;
+      }
+
       function renderGBPReview() {
         const el = document.getElementById("gbpReviewView");
         if (!el) return;
@@ -15584,6 +15770,9 @@
     <div class="clabel">Game Review</div>
     <div class="gr-tabs">${tabs}</div>
     <div class="gr-head"><span class="gp-g blue">BLUE</span> ${nameOf("blue")} <span class="gp-g red">RED</span> ${nameOf("red")}
+      <span style="margin-left:12px;">Winner:
+        <button class="sm${g.winner === "A" ? " primary" : ""}" onclick="setGameWinner(${g.id},'A')">${homeEsc(gbpName("A"))}</button>
+        <button class="sm${g.winner === "B" ? " primary" : ""}" onclick="setGameWinner(${g.id},'B')">${homeEsc(gbpName("B"))}</button></span>
       <span style="margin-left:auto;display:flex;gap:6px;"><button class="sm primary" onclick="loadGBPGame(${g.id})" title="Puts this draft on the Draft Simulator board. Swap Sides is not changed.">Load to Draft</button><button class="sm danger" onclick="confirmDeleteGBPGame(${g.id})">Delete game</button></span></div>
     <div class="gr-line">${cells}</div>
   </div>`;
@@ -15593,28 +15782,30 @@
       // EXPORT / IMPORT
       // ============================================================
       function exportData() {
-        const data = !ADMIN ? coachFile() : {
-          version: 5,
-          heroes,
-          nextHeroId,
-          history,
-          nextHistId,
-          gbpActive,
-          gbpUsedBlue,
-          gbpUsedRed,
-          gbpSwapped,
-          gbpTeams,
-          gbpGames,
-          nextGbpGameId,
-          prepLines: prepLines.map(slimLine),
-          engWeights: ENG_W,
-          laneIcons,
-          nextSkillId,
-          nextBuildId,
-          nextChapterId,
-          equipment,
-          nextEqId,
-        };
+        const data = !ADMIN
+          ? coachFile()
+          : {
+              version: 5,
+              heroes,
+              nextHeroId,
+              history,
+              nextHistId,
+              gbpActive,
+              gbpUsedBlue,
+              gbpUsedRed,
+              gbpSwapped,
+              gbpTeams,
+              gbpGames,
+              nextGbpGameId,
+              prepLines: prepLines.map(slimLine),
+              engWeights: ENG_W,
+              laneIcons,
+              nextSkillId,
+              nextBuildId,
+              nextChapterId,
+              equipment,
+              nextEqId,
+            };
         const blob = new Blob([JSON.stringify(data)], {
           type: "application/json",
         });
@@ -15622,7 +15813,9 @@
         const a = document.createElement("a");
         a.href = url;
         a.download =
-          (ADMIN ? "hok-draft-data-" : "hok-coach-") + new Date().toISOString().slice(0, 10) + ".json";
+          (ADMIN ? "hok-draft-data-" : "hok-coach-") +
+          new Date().toISOString().slice(0, 10) +
+          ".json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -15687,7 +15880,8 @@
       }
 
       function applyImportedData(data, opts) {
-        if (Array.isArray(data.prepLines)) data.prepLines = data.prepLines.map(fatLine);
+        if (Array.isArray(data.prepLines))
+          data.prepLines = data.prepLines.map(fatLine);
         heroes = (data.heroes || []).map(migrateHero);
         nextHeroId =
           data.nextHeroId ||
@@ -15752,7 +15946,9 @@
               coachImport(data);
               resetDraft();
               go("home");
-              alert("Your data was imported. Heroes, pro matches, and equipment were not changed.");
+              alert(
+                "Your data was imported. Heroes, pro matches, and equipment were not changed.",
+              );
               e.target.value = "";
               return;
             }
@@ -15787,7 +15983,13 @@
       // ===== COACH LAYER: base data comes from online, only the coach's changes are stored =====
       const ADMIN = new URLSearchParams(location.search).has("admin");
       const COACH_LS = "hokCoach.v1";
-      const CF = ["tier", "buildPresets", "matchupGood", "matchupWeak", "matchupStrong"];
+      const CF = [
+        "tier",
+        "buildPresets",
+        "matchupGood",
+        "matchupWeak",
+        "matchupStrong",
+      ];
       let CO = { heroes: {}, prep: {}, del: {}, history: [], init: false };
       let booted = false;
       const bootReady = (async () => {
@@ -15799,16 +16001,21 @@
         booted = true;
       })();
       let lastSaved = "";
-      let baseHero = null, basePrep = null, baseHist = null;
+      let baseHero = null,
+        basePrep = null,
+        baseHist = null;
       const J = JSON.stringify;
       const lineKey = (L) => L.rk || "id:" + L.id;
       const lineSig = (L) => J([L.rating, L.eval]);
       const histSig = (m) => J([m.label, m.slots]);
       function coachSave() {
         if (!booted) return;
-        const prep = Object.fromEntries(Object.entries(CO.prep).map(([k, L]) => [k, slimLine(L)]));
+        const prep = Object.fromEntries(
+          Object.entries(CO.prep).map(([k, L]) => [k, slimLine(L)]),
+        );
         const next = J(Object.assign({}, CO, { prep }));
-        if (next !== lastSaved) storeSet(COACH_LS, JSON.parse((lastSaved = next)));
+        if (next !== lastSaved)
+          storeSet(COACH_LS, JSON.parse((lastSaved = next)));
       }
       // compare what is on screen with the base: differences belong to the coach
       function coachCapture() {
@@ -15835,7 +16042,10 @@
             if (basePrep.get(k) !== lineSig(L) || CO.prep[k]) CO.prep[k] = L;
           });
           basePrep.forEach((v, k) => {
-            if (!seen.has(k)) { CO.del[k] = 1; delete CO.prep[k]; }
+            if (!seen.has(k)) {
+              CO.del[k] = 1;
+              delete CO.prep[k];
+            }
           });
         }
         coachSave();
@@ -15851,11 +16061,14 @@
         baseHist = new Set(history.map(histSig));
         history = history.concat(CO.history);
         if (data && Array.isArray(data.prepLines)) {
-          basePrep = new Map(data.prepLines.map((L) => [lineKey(L), lineSig(L)]));
+          basePrep = new Map(
+            data.prepLines.map((L) => [lineKey(L), lineSig(L)]),
+          );
           if (!CO.init) {
             // first run: whatever this browser already had that differs is the coach's
             prepLines.forEach((L) => {
-              if (basePrep.get(lineKey(L)) !== lineSig(L)) CO.prep[lineKey(L)] = L;
+              if (basePrep.get(lineKey(L)) !== lineSig(L))
+                CO.prep[lineKey(L)] = L;
             });
             CO.init = true;
           }
@@ -15878,7 +16091,8 @@
         heroes.forEach((h) => {
           CF.forEach((f) => {
             const v = hs[h.id] && hs[h.id][f];
-            if (v !== undefined && (isCoach || J(v) !== baseHero[h.id][f])) h[f] = v;
+            if (v !== undefined && (isCoach || J(v) !== baseHero[h.id][f]))
+              h[f] = v;
           });
         });
         (data.prepLines || []).forEach((L) => {
@@ -15896,18 +16110,36 @@
         const have = new Set(history.map(histSig));
         (data.history || []).forEach((m) => {
           if (!have.has(histSig(m)) && !baseHist.has(histSig(m)))
-            history.push(Object.assign({}, m, { mine: true, id: Date.now() + Math.random() }));
+            history.push(
+              Object.assign({}, m, {
+                mine: true,
+                id: Date.now() + Math.random(),
+              }),
+            );
         });
-        if (data.gbpGames) { gbpApply(data); saveGBPLocal(); }
-        if (data.engWeights) { applyEngWeights(data.engWeights); saveEngWeights(); }
+        if (data.gbpGames) {
+          gbpApply(data);
+          saveGBPLocal();
+        }
+        if (data.engWeights) {
+          applyEngWeights(data.engWeights);
+          saveEngWeights();
+        }
         savePrepLocal();
         coachCapture();
       }
       function coachFile() {
         coachCapture();
         return Object.assign(
-          { type: "hok-coach", version: 6, heroes: CO.heroes, prepLines: Object.values(CO.prep).map(slimLine),
-            del: CO.del, history: CO.history, engWeights: ENG_W },
+          {
+            type: "hok-coach",
+            version: 6,
+            heroes: CO.heroes,
+            prepLines: Object.values(CO.prep).map(slimLine),
+            del: CO.del,
+            history: CO.history,
+            engWeights: ENG_W,
+          },
           gbpSnapshot(),
         );
       }
